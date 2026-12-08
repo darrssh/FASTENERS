@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { QuoteRequestModal } from '../components/sections/QuoteRequestModal';
 import { Link } from 'react-router-dom';
 import { useCart } from '../hooks/useCart';
 import { useCatalog } from '../hooks/useCatalog';
@@ -27,6 +28,7 @@ const EMPTY_FORM = {
 export function CheckoutPage() {
   const cart = useCart();
   const { getProductById } = useCatalog();
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
@@ -109,7 +111,7 @@ export function CheckoutPage() {
         <h1 className="display-section mt-3">Thanks — your order is <span className="serif-accent brass-text">with us.</span></h1>
         <p className="mt-3 text-muted">
           Order <strong className="text-paper">{order.orderNumber}</strong> has been recorded and sent to our team.
-          We will confirm availability and the exact material, grade and finish with you before fulfilment.
+          We will confirm availability and your selected material/grade with you before fulfilment.
           Pay <strong className="brass-text">{formatINR(order.total, order.currency)}</strong> in cash when it is delivered.
         </p>
         <div className="card-premium mt-8 p-6 text-left text-[14px]">
@@ -138,8 +140,15 @@ export function CheckoutPage() {
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link to="/products" className="btn-primary">Continue browsing</Link>
-          <Link to="/quote" className="btn-ghost">Request a bulk quote</Link>
+          <button
+            type="button"
+            onClick={() => setIsQuoteModalOpen(true)}
+            className="btn-ghost"
+          >
+            Request a bulk quote
+          </button>
         </div>
+        <QuoteRequestModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
       </main>
     );
   }
@@ -220,6 +229,7 @@ export function CheckoutPage() {
           </p>
         </aside>
       </div>
+      <QuoteRequestModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
     </main>
   );
 }

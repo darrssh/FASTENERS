@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../hooks/useCatalog';
 import { formatINR, setMeta } from '../lib/utils';
@@ -6,9 +6,12 @@ import { resolveMedia } from '../lib/api';
 import { ProductRender } from '../components/products/ProductRender';
 import { Product3DViewer } from '../components/products/Product3DViewer';
 import { ProductCard } from '../components/products/ProductCard';
+import { QuantityInput } from '../components/ui/QuantityInput';
 import { useCart } from '../hooks/useCart';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary';
 import { useIsMobile, useReducedMotion } from '../hooks/useMediaQuery';
+import { QuoteRequestModal } from '../components/sections/QuoteRequestModal';
+import { DEFAULT_MATERIAL_NAME, gradeOptionsFor } from '../data/products';
 import { fullPageImage, overviewImage, productRenders } from '../data/productMedia';
 
 const MATCHING_NUT: Record<string, string> = {
@@ -28,16 +31,19 @@ export function ProductDetailPage() {
   const reducedMotion = useReducedMotion();
   const isMobile = useIsMobile();
   const [variant, setVariant] = useState('');
-  const [qty, setQty] = useState(1);
+  const [grade, setGrade] = useState('');
+  const [qty, setQty] = useState(100);
   const [added, setAdded] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const addedTimer = useRef<number | null>(null);
 
   useEffect(() => {
     if (!product) return;
     setVariant(product.availableSizes[0] ?? 'Standard');
-    setQty(product.moq);
+    setGrade(product.grade === 'â€”' ? 'Standard' : product.grade);
+    setQty(100);
     setAdded(false);
-    setMeta(`${product.name} — ${product.sku} | WELTOQ`, product.seoDescription);
+    setMeta(`${product.name} â€” ${product.sku} | WELTOQ`, product.seoDescription);
   }, [product?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => {
@@ -59,10 +65,14 @@ export function ProductDetailPage() {
   const related = product.related.map((id) => getProductById(id)).filter(Boolean);
   const renders = productRenders(product);
   const total = product.price !== null ? formatINR(product.price * qty, product.currency) : 'On request';
-  const step = (direction: -1 | 1) => setQty((current) => Math.max(product.moq, current + direction * product.moq));
+  const gradeChoices = gradeOptionsFor(product);
+  const activeGrade = grade || gradeChoices[0] || 'Standard';
+  const sizeLabel = variant || product.availableSizes[0] || 'Standard';
+  // Cart identity carries material + grade + size so variants never merge.
+  const cartVariant = `${DEFAULT_MATERIAL_NAME} Â· ${activeGrade} Â· ${sizeLabel}`;
 
   const addToCart = () => {
-    cart.add(product.id, variant || 'Standard', qty);
+    cart.add(product.id, cartVariant, qty);
     setAdded(true);
     if (addedTimer.current) window.clearTimeout(addedTimer.current);
     addedTimer.current = window.setTimeout(() => setAdded(false), 2500);
@@ -87,7 +97,7 @@ export function ProductDetailPage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {renders.map((render) => (
               <div key={render.id} className="card min-w-0 overflow-hidden bg-ink-950">
-                <img src={resolveMedia(render.src)} alt={`${product.name} — ${render.label}`} loading="lazy" className="h-24 w-full object-cover sm:h-28 md:h-32" />
+                <img src={resolveMedia(render.src)} alt={`${product.name} â€” ${render.label}`} loading="lazy" decoding="async" className="h-24 w-full object-cover sm:h-28 md:h-32" />
                 <p className="truncate px-2 py-1.5 text-center text-[11px] uppercase tracking-normal text-muted-dim sm:text-[10px] sm:tracking-[0.16em]" title={render.label}>{render.label}</p>
               </div>
             ))}
@@ -101,17 +111,15 @@ export function ProductDetailPage() {
             <ProductRender renderKey={fullPageImage(product)} name={`${product.name} catalogue page`} compact />
           </div>
           <p className="text-[12px] text-muted-dim">
-            Cropped product overview and original catalogue page (p.{String(product.catalogPage ?? '').padStart(2, '0')}) supplied in the
-            WELTORQUE technical catalogue. Technical 3D views are generated from the listed dimensions; the interactive model is an
-            illustrative finish preview.
+            Cropped product overview and original catalogue page (p.{String(product.catalogPage ?? '').padStart(2, '0')}). Technical 3D views are generated from the listed dimensions; the interactive model is an illustrative finish preview.
           </p>
         </div>
 
         <div className="min-w-0">
-          <p className="eyebrow">Material & finish confirmed on quote · {product.grade === '—' ? 'no grade stated' : product.grade}</p>
+          <p className="eyebrow">{DEFAULT_MATERIAL_NAME} Â· {activeGrade === 'Standard' ? 'Standard grade' : `Grade ${activeGrade}`}</p>
           <h1 className="mt-2 break-words font-display text-[clamp(28px,3.5vw,44px)] font-bold leading-tight">{product.name}</h1>
           <p className="mt-2 break-words text-[13px] tracking-[0.14em] text-brass">
-            Code {product.sku} · {product.catalogPage ? `CATALOGUE P.${String(product.catalogPage).padStart(2, '0')}` : 'WELTOQ'}
+            Code {product.sku} Â· {product.catalogPage ? `CATALOGUE P.${String(product.catalogPage).padStart(2, '0')}` : 'WELTOQ'}
           </p>
           {product.catalogIntro && (
             <p className="mt-4 rounded-lg border border-brass/30 bg-brass/5 p-4 text-[14px] leading-relaxed text-muted">
@@ -126,8 +134,10 @@ export function ProductDetailPage() {
               ['Standard', product.standard],
               ['Diameter', product.diameter],
               ['Length', product.length],
-              ['Thread', `${product.threadType} · ${product.threadPitch}`],
-              ['MOQ', `${product.moq} pcs`],
+              ['Thread', `${product.threadType} Â· ${product.threadPitch}`],
+              ['Material', DEFAULT_MATERIAL_NAME],
+              ['Grade', activeGrade],
+              ['Min order', `${product.moq} pcs`],
               ['Availability', product.stockStatus.replace('-', ' ')],
             ] as Array<[string, string]>).map(([k, v]) => (
               <div key={k} className="flex min-w-0 flex-col">
@@ -138,6 +148,21 @@ export function ProductDetailPage() {
           </dl>
 
           <div className="mt-6 flex min-w-0 flex-col gap-4">
+            <label className="flex min-w-0 flex-col gap-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Material &amp; grade</span>
+              <select
+                value={activeGrade}
+                onChange={(e) => setGrade(e.target.value)}
+                className="w-full max-w-full rounded-lg border hairline bg-ink-900 px-4 py-3 text-base"
+              >
+                {gradeChoices.map((g) => (
+                  <option key={g} value={g}>{DEFAULT_MATERIAL_NAME} Â· {g}</option>
+                ))}
+              </select>
+              <span className="text-[12px] text-muted">
+                Standard material is the catalogue default; the grade is recorded with your cart line.
+              </span>
+            </label>
             {product.availableSizes.length > 1 && (
               <label className="flex min-w-0 flex-col gap-1.5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Size variant</span>
@@ -146,22 +171,7 @@ export function ProductDetailPage() {
                 </select>
               </label>
             )}
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Quantity · in multiples of {product.moq}</span>
-              <div className="flex items-stretch gap-2">
-                <button type="button" onClick={() => step(-1)} className="btn-ghost !px-4 !py-3" aria-label={`Decrease by ${product.moq}`}>−</button>
-                <input
-                  type="number"
-                  min={product.moq}
-                  step={product.moq}
-                  value={qty}
-                  onChange={(e) => setQty(Math.max(product.moq, Math.round((Number(e.target.value) || product.moq) / product.moq) * product.moq))}
-                  className="min-w-0 flex-1 rounded-lg border hairline bg-ink-900 px-4 py-3 text-center text-base"
-                  aria-label="Quantity"
-                />
-                <button type="button" onClick={() => step(1)} className="btn-ghost !px-4 !py-3" aria-label={`Increase by ${product.moq}`}>+</button>
-              </div>
-            </div>
+            <QuantityInput value={qty} onChange={setQty} label="Quantity" />
             <div aria-live="polite">
               <p className="font-display text-3xl font-bold">{formatINR(product.price, product.currency)} <span className="text-base font-medium text-muted">each</span></p>
               <p className="mt-1 text-[14px] text-muted">
@@ -169,31 +179,39 @@ export function ProductDetailPage() {
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
-              <button type="button" className="btn-primary flex-1" onClick={addToCart}>
-                {added ? '✓ Added to cart' : `Add ${qty} pcs to cart`}
-              </button>
+              {product.price !== null ? (
+                <button type="button" className="btn-primary flex-1" onClick={addToCart}>
+                  {added ? '✓ Added to cart' : `Add ${qty} pcs to cart`}
+                </button>
+              ) : (
+                <button type="button" className="btn-primary flex-1" onClick={() => setQuoteOpen(true)}>
+                  Get quote
+                </button>
+              )}
               <Link to={`/quote?product=${product.id}&qty=${qty}`} className="btn-ghost flex-1">Bulk quote →</Link>
             </div>
             <p className="rounded-lg border hairline bg-ink-900 p-3 text-[12px] text-muted">
-              Cash on delivery only. Your order is received and queued for our team — no online payment is taken here. Material, grade and
-              finish are confirmed in the quote or order follow-up.
+              {product.price !== null
+                ? 'Cash on delivery only. Your order is received and queued for our team — no online payment is taken here.'
+                : 'This item is quote-only. Send your requirement and our team will confirm availability and pricing.'}
+              {' '}All catalogue fasteners are supplied in {DEFAULT_MATERIAL_NAME}; the grade you select is recorded with this request.
             </p>
           </div>
 
           {nut && (
             <div className="card-premium mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-              <img src={resolveMedia(overviewImage(nut))} alt={`${nut.name} product overview`} className="h-20 w-24 rounded-lg border hairline bg-white object-contain p-2" loading="lazy" />
+              <img src={resolveMedia(overviewImage(nut))} alt={`${nut.name} product overview`} className="h-20 w-24 rounded-lg border hairline bg-white object-contain p-2" loading="lazy" decoding="async" />
               <div className="min-w-0 flex-1">
                 <p className="eyebrow !text-[10px]">Complete the joint</p>
                 <p className="mt-1 font-display text-lg font-bold">Matching {nut.name}</p>
-                <p className="mt-1 text-[13px] text-muted">{formatINR(nut.price, nut.currency)} each · MOQ {nut.moq}</p>
+                <p className="mt-1 text-[13px] text-muted">{formatINR(nut.price, nut.currency)} each Â· MOQ {nut.moq}</p>
               </div>
               <button
                 type="button"
                 className="btn-ghost min-h-[44px] !px-4 !py-2 !text-[12px]"
                 onClick={() => {
-                  cart.add(product.id, variant || 'Standard', qty);
-                  cart.add(nut.id, nut.availableSizes[0] ?? 'Standard', nut.moq);
+                  cart.add(product.id, cartVariant, qty);
+                  cart.add(nut.id, `${DEFAULT_MATERIAL_NAME} Â· ${nut.grade} Â· ${nut.availableSizes[0] ?? 'Standard'}`, nut.moq);
                 }}
               >
                 Add both to cart
@@ -223,7 +241,7 @@ export function ProductDetailPage() {
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {product.applications.map((application) => (
                   <li key={application} className="flex gap-2 rounded-lg border hairline bg-ink-900 p-3 text-[14px] text-muted">
-                    <span aria-hidden="true" className="text-brass">◆</span>
+                    <span aria-hidden="true" className="text-brass">â—†</span>
                     <span>{application}</span>
                   </li>
                 ))}
@@ -241,6 +259,12 @@ export function ProductDetailPage() {
           </div>
         </section>
       )}
+      <QuoteRequestModal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        initialProductId={product.id}
+        initialQuantity={qty}
+      />
     </main>
   );
 }

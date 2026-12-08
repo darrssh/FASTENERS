@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { QuoteRequestModal } from '../sections/QuoteRequestModal';
 import gsap from 'gsap';
 import { categories } from '../../data/categories';
 import { overviewImage } from '../../data/productMedia';
@@ -52,6 +53,7 @@ const quickLinks = categories.map((category) => ({
 export function HeroSection({ reducedMotion, isMobile }: { reducedMotion: boolean; isMobile: boolean }) {
   const root = useRef<HTMLElement>(null);
   const isPhone = useMediaQuery('(max-width: 639.98px)');
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [glFailed, setGlFailed] = useState(false);
   // Probe once, only where 3D is actually used. Phones render no canvas at all.
   const [noGL] = useState(() => {
@@ -61,14 +63,36 @@ export function HeroSection({ reducedMotion, isMobile }: { reducedMotion: boolea
 
   useEffect(() => {
     if (reducedMotion || !root.current) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.fromTo('[data-hero-veil]', { opacity: 1 }, { opacity: 0, duration: 0.9 }, 0)
-        .fromTo('[data-hero-canvas]', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 1.4 }, 0.15)
-        .fromTo('[data-hero-line]', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 }, 0.5)
-        .fromTo('[data-hero-fade]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 }, 0.9);
-    }, root);
-    return () => ctx.revert();
+    let ctx: gsap.Context | null = null;
+    let cancelled = false;
+
+    const play = () => {
+      if (cancelled || ctx || !root.current) return;
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        tl.fromTo('[data-hero-veil]', { opacity: 1 }, { opacity: 0, duration: 0.7 }, 0)
+          .fromTo('[data-hero-canvas]', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 1.15 }, 0.1)
+          .fromTo('[data-hero-line]', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 }, 0.35)
+          .fromTo('[data-hero-fade]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08 }, 0.7);
+      }, root);
+    };
+
+    // On a cold load the boot overlay covers the hero: hold the entrance until
+    // it lifts, so the reveal is the start of the animation — not the end of it.
+    let timeout = 0;
+    if (document.documentElement.classList.contains('wl-booting')) {
+      window.addEventListener('weltoq:booted', play, { once: true });
+      timeout = window.setTimeout(play, 7000);
+    } else {
+      play();
+    }
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+      window.removeEventListener('weltoq:booted', play);
+      ctx?.revert();
+    };
   }, [reducedMotion]);
 
   const showFallback = glFailed || noGL;
@@ -110,17 +134,18 @@ export function HeroSection({ reducedMotion, isMobile }: { reducedMotion: boolea
             </h1>
 
             <p data-hero-fade className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-muted">
-              M2–M8 SHCS, hex nuts and ultraflat heads. Exact specs, INR prices, MOQ tiers and live stock.
+              Screws, washers, rivets, lock nuts, special joints and quarter-turn fasteners. Standard Material (STD), selectable grade, INR prices and live stock.
             </p>
 
             <div data-hero-fade className="mt-6 flex flex-col items-stretch gap-1">
               <Link to="/products" className="btn-primary w-full justify-center">Explore products</Link>
-              <Link
-                to="/quote"
+              <button
+                type="button"
+                onClick={() => setIsQuoteModalOpen(true)}
                 className="inline-flex min-h-[44px] items-center justify-center px-2 text-[13px] font-semibold text-muted underline decoration-brass/50 underline-offset-4 transition-colors hover:text-brass-light"
               >
                 Request a quote →
-              </Link>
+              </button>
             </div>
 
             <nav data-hero-fade className="mt-7" aria-label="Browse fasteners by size">
@@ -142,7 +167,7 @@ export function HeroSection({ reducedMotion, isMobile }: { reducedMotion: boolea
               {[
                 ['RANGE', 'M2–M8'],
                 ['PRICING', 'INR'],
-                ['MOQ', '100–500'],
+                ['MOQ', '100–1,00,000'],
               ].map(([k, v]) => (
                 <div key={k} className="flex flex-col gap-0.5 px-3 first:pl-0">
                   <dt className="tracking-[0.18em] text-muted-dim">{k}</dt>
@@ -158,7 +183,7 @@ export function HeroSection({ reducedMotion, isMobile }: { reducedMotion: boolea
           <div className="max-w-xl">
             <p data-hero-fade className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-brass/30 bg-black/40 px-4 py-2 text-[11px] font-semibold tracking-[0.12em] text-brass-light backdrop-blur-sm sm:tracking-[0.22em]">
               <span className="inline-block h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-brass" aria-hidden />
-              <span>M2–M8 · SHCS · HEX NUTS · ULTRAFLAT</span>
+              <span>M2–M8 · SCREWS · WASHERS · RIVETS</span>
               <span className="hidden sm:inline">· {products.length} PRODUCTS</span>
             </p>
             <h1 className="display-hero mt-5 text-balance">
@@ -171,23 +196,25 @@ export function HeroSection({ reducedMotion, isMobile }: { reducedMotion: boolea
               </span>
             </h1>
             <p data-hero-fade className="mt-4 max-w-xl text-[14px] leading-relaxed text-muted sm:mt-5 sm:text-[16px] md:text-[18px]">
-              {products.length} precision fasteners in one catalogue — socket head cap screws, hex nuts and
-              ultraflat heads from M2 to M8. Exact technical specs, INR pricing, MOQ tiers and live stock on every listing.
+              {products.length} precision fasteners in one catalogue — screws, washers, rivets, lock and anchor nuts,
+              special joints and quarter-turn fasteners. Every listing is Standard Material (STD) with a selectable grade,
+              INR pricing, MOQ 100 and live stock.
             </p>
             <div data-hero-fade className="mt-6 flex flex-col items-stretch gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link to="/products" className="btn-primary w-full justify-center sm:w-auto">Explore products</Link>
-              <Link
-                to="/quote"
+              <button
+                type="button"
+                onClick={() => setIsQuoteModalOpen(true)}
                 className="inline-flex min-h-[44px] items-center justify-center px-2 text-[13px] font-semibold text-muted underline decoration-brass/50 underline-offset-4 transition-colors hover:text-brass-light sm:px-3"
               >
                 Request a quote →
-              </Link>
+              </button>
             </div>
             <dl data-hero-fade className="hidden max-w-xl flex-wrap items-stretch gap-x-5 gap-y-3 border-t hairline pt-5 text-[12px] sm:flex" aria-label="Featured specification">
               {[
                 ['Range', `M2–M8 · ${products.length} SKUs`],
-                ['Ordering', 'INR · MOQ 100–500'],
-                ['Sourcing', 'WELTORQUE reference'],
+                ['Ordering', 'INR · MOQ 100–1,00,000'],
+                ['Material', 'Standard (STD)'],
               ].map(([k, v]) => (
                 <div key={k} className="flex flex-col gap-0.5">
                   <dt className="tracking-[0.2em] text-muted-dim">{k.toUpperCase()}</dt>
@@ -216,25 +243,22 @@ export function HeroSection({ reducedMotion, isMobile }: { reducedMotion: boolea
         </div>
       )}
 
-      <div data-hero-fade className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 md:block" aria-hidden>
-        <div className="flex h-11 w-7 items-start justify-center rounded-full border border-brass/30 p-1.5">
-          <span className="h-2 w-2 animate-bounce rounded-full bg-brass" />
-        </div>
-      </div>
+
       <div className="absolute inset-x-0 bottom-0 z-20 overflow-hidden border-t border-white/5 bg-black/30 py-2.5 backdrop-blur-sm" aria-hidden>
         <div className="marquee-track text-[11px] font-semibold tracking-[0.28em] text-muted">
           {[0, 1].map((k) => (
             <span key={k} className="flex shrink-0 items-center gap-8 pr-8">
               <span>{products.length} PRODUCTS</span><span className="text-brass">◆</span>
               <span>M2–M8</span><span className="text-brass">◆</span>
-              <span>SHCS · HEX NUTS · ULTRAFLAT</span><span className="text-brass">◆</span>
+              <span>SHCS · WASHERS · LOCK NUTS · SPECIAL JOINTS</span><span className="text-brass">◆</span>
               <span>INR PRICES</span><span className="text-brass">◆</span>
-              <span>MOQ TIERS</span><span className="text-brass">◆</span>
+              <span>MOQ 100</span><span className="text-brass">◆</span>
               <span>LIVE STOCK</span><span className="text-brass">◆</span>
             </span>
           ))}
         </div>
       </div>
+      <QuoteRequestModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
     </section>
   );
 }

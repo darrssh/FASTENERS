@@ -2,8 +2,19 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { lockBodyScroll, unlockBodyScroll } from '../../lib/utils';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
+import { NutBoltLoader } from './NutBoltLoader';
 
-export function Modal({ onClose, children, title }: { onClose: () => void; children: ReactNode; title: string }) {
+export function Modal({
+  onClose,
+  children,
+  title,
+  panelClassName,
+}: {
+  onClose: () => void;
+  children: ReactNode;
+  title: string;
+  panelClassName?: string;
+}) {
   const dialogRef = useDialogFocus<HTMLDivElement>(true);
 
   useEffect(() => {
@@ -26,14 +37,19 @@ export function Modal({ onClose, children, title }: { onClose: () => void; child
       aria-modal="true"
       aria-label={title}
     >
-      <div aria-hidden onClick={onClose} className="absolute inset-0 cursor-default bg-black/70" />
-      <div className="card relative max-h-[85svh] w-full max-w-lg overflow-auto overscroll-contain bg-ink-900 p-5 sm:p-6">
+      <div aria-hidden onClick={onClose} className="absolute inset-0 cursor-default bg-black/80" />
+      <div
+        className={[
+          'relative max-h-[85svh] w-full overflow-auto overscroll-contain rounded-2xl border border-brass/20 bg-ink-900 p-5 shadow-premium sm:p-6',
+          panelClassName ?? 'max-w-lg',
+        ].join(' ')}
+      >
         <div className="mb-4 flex items-center justify-between gap-3">
           <h3 className="min-w-0 break-words text-xl font-semibold">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="grid min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-md border hairline px-3 text-sm text-muted hover:text-paper"
+            className="grid min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-md border hairline bg-white/[0.03] px-3 text-sm text-muted hover:text-paper"
             autoFocus
           >
             Close
@@ -47,9 +63,8 @@ export function Modal({ onClose, children, title }: { onClose: () => void; child
 
 export function Loader({ label = 'Loading' }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-3 py-10 text-muted" role="status" aria-label={label}>
-      <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-white/20 border-t-accent" />
-      {label}…
+    <div className="py-8">
+      <NutBoltLoader variant="inline" label={label} />
     </div>
   );
 }

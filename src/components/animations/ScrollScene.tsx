@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { QuoteRequestModal } from '../sections/QuoteRequestModal';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows } from '@react-three/drei';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -8,7 +9,7 @@ import { StudioLighting } from '../hero/HeroLighting';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { sceneIndexForProgress, webglAvailable, cx } from '../../lib/utils';
 import { categories, materials } from '../../data/categories';
-import { products } from '../../data/products';
+import { DEFAULT_MATERIAL_NAME, products } from '../../data/products';
 import { useCart } from '../../hooks/useCart';
 import { resolveMedia } from '../../lib/api';
 
@@ -44,6 +45,7 @@ type Props = { finishId?: string; reducedMotion?: boolean; isMobile?: boolean };
 export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isMobile = false }: Props) {
   const { ref, progress } = useScrollProgress<HTMLDivElement>();
   const cart = useCart();
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const journeyProducts = useMemo(() => JOURNEY_PRODUCTS, []);
   const totalScenes = Math.max(1, journeyProducts.length);
   const [scene, setScene] = useState(0);
@@ -53,6 +55,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
   const [finish, setFinish] = useState(finishId);
   const [addedId, setAddedId] = useState<string | null>(null);
   const [visible, setVisible] = useState(true);
+  const [canvasNear, setCanvasNear] = useState(false);
   const [pageVisible, setPageVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
   const barRef = useRef<HTMLDivElement>(null);
   const lastScene = useRef(0);
@@ -76,6 +79,28 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
     document.addEventListener('visibilitychange', fn);
     return () => document.removeEventListener('visibilitychange', fn);
   }, []);
+
+  // Lazy-mount the WebGL canvas only when the journey is within 900px of the
+  // viewport — before that it's just an uncreated context costing frames.
+  // The outer scroll track always renders, so progress maths never shift.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setCanvasNear(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setCanvasNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '900px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
 
   useEffect(() => {
     if (reducedMotion || !visible) return;
@@ -126,8 +151,12 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
   const productPrice = product?.price != null ? `INR ${product.price.toLocaleString('en-IN')}` : 'Request quote';
   const productSpec = [product?.diameter, product?.standard].filter(Boolean).join(' · ') || product?.sku || 'Product';
 
-  const handleAddToCart = (id: string, variant?: string) => {
-    cart.add(id, variant || 'Standard', 1);
+  const handleAddToCart = (id: string) => {
+    const item = products.find((p) => p.id === id);
+    if (!item) return;
+    const grade = item.grade === '—' ? 'Standard' : item.grade;
+    const size = item.availableSizes[0] ?? 'Standard';
+    cart.add(id, `${DEFAULT_MATERIAL_NAME} · ${grade} · ${size}`, item.moq);
     setAddedId(id);
     window.setTimeout(() => setAddedId((current) => (current === id ? null : current)), 1400);
   };
@@ -140,7 +169,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
           <p className="eyebrow">The bolt journey · {totalScenes} products</p>
           <h2 className="display-section mt-3">Scroll the journey. <span className="serif-accent brass-text">Pick your product.</span></h2>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">
-            Explore selected WELTORQUE catalogue products one by one, with the same 3D bolt journey experience.
+            Explore selected WELTOQ catalogue products one by one, with the same 3D bolt journey experience.
           </p>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2">
             {journeyProducts.map((p, i) => {
@@ -150,7 +179,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
                 <li key={p.id} className="card overflow-hidden p-5">
                   <p className="text-[11px] font-bold tracking-[0.2em] text-brass">{String(i + 1).padStart(2, '0')} · {cat}</p>
                   <div className="mt-3 flex items-center gap-4">
-                    {img && <img src={img} alt={p.name} className="h-20 w-20 rounded-xl border hairline bg-white object-contain p-2" loading="lazy" />}
+                    {img && <img src={img} alt={p.name} className="h-20 w-20 rounded-xl border hairline bg-white object-contain p-2" loading="lazy" decoding="async" />}
                     <div className="min-w-0">
                       <h3 className="font-display text-lg font-bold">{p.name}</h3>
                       <p className="mt-1 text-[13px] text-muted">{p.shortDescription}</p>
@@ -159,7 +188,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Link to={`/products/${p.slug}`} className="btn-primary min-h-[44px] !px-4 !py-2 !text-[12px]">View product</Link>
-                    <button type="button" onClick={() => handleAddToCart(p.id, 'Standard')} className="btn-ghost min-h-[44px] !px-4 !py-2 !text-[12px]">
+                    <button type="button" onClick={() => handleAddToCart(p.id)} className="btn-ghost min-h-[44px] !px-4 !py-2 !text-[12px]">
                       {addedId === p.id ? 'Added' : 'Add to cart'}
                     </button>
                   </div>
@@ -180,7 +209,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
           <div ref={barRef} className="h-full w-full origin-left bg-gradient-to-r from-brass-light to-brass-dark" style={{ transform: 'scaleX(0)' }} />
         </div>
 
-        {!fallback ? (
+        {!fallback && canvasNear ? (
           <div className={cx('absolute inset-0 transition-opacity duration-1000', ready ? 'opacity-100' : 'opacity-0')}>
             <Canvas
               dpr={isMobile ? [1, 1.25] : [1, 1.75]}
@@ -201,9 +230,11 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
               </Suspense>
             </Canvas>
           </div>
+        ) : !fallback ? (
+          <div className="absolute inset-0" aria-hidden />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center p-8 text-center" role="img" aria-label="Bolt product illustration fallback">
-            <FallbackBolt />
+            <FallbackBolt onQuote={() => setIsQuoteModalOpen(true)} />
           </div>
         )}
 
@@ -246,13 +277,12 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
                       {product.shortDescription}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-4">
+                    <div className="mt-4 flex flex-wrap items-center gap-4">
                       {productImage && (
                         <img
                           src={productImage}
                           alt={product.name}
-                          className="journey-thumb h-20 w-20 shrink-0 rounded-xl border border-white/10 bg-white object-contain p-2 shadow-premium"
-                          loading="lazy"
+                          className="journey-thumb h-28 w-44 shrink-0 rounded-xl border border-white/10 bg-white object-contain p-2 shadow-premium sm:h-32 sm:w-52 md:h-36 md:w-60"
                         />
                       )}
                       <div>
@@ -266,7 +296,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
                       <Link to={`/products/${product.slug}`} className="btn-primary">View product</Link>
                       <button
                         type="button"
-                        onClick={() => handleAddToCart(product.id, 'Standard')}
+                        onClick={() => handleAddToCart(product.id)}
                         className="btn-ghost"
                       >
                         {addedId === product.id ? 'Added to cart' : 'Add to cart'}
@@ -281,7 +311,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
 
         {/* Finish picker — makes the finishId prop interactive */}
         <div className="absolute right-4 top-[80px] z-30 sm:right-5 md:bottom-8 md:right-8 md:top-auto">
-          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-white/10 bg-black/50 p-1 backdrop-blur-md sm:gap-2 sm:p-1.5" role="group" aria-label="Preview finish">
+          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-white/10 bg-black/50 p-1 backdrop-blur-md sm:gap-2 sm:p-1.5" role="group" aria-label="Preview surface">
             {FINISH_OPTIONS.map((id) => {
               const meta = materials.find((m) => m.id === id);
               if (!meta) return null;
@@ -291,7 +321,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
                   key={id}
                   type="button"
                   title={meta.name}
-                  aria-label={`Preview ${meta.name}`}
+                  aria-label={`Preview ${meta.name} surface`}
                   aria-pressed={active}
                   onClick={() => setFinish(id)}
                   className="grid h-11 w-11 shrink-0 place-items-center rounded-full"
@@ -310,24 +340,6 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
           </div>
         </div>
 
-        {/* Scroll hint + skip (scene 0 only) */}
-        {scene === 0 && (
-          <div className="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex -translate-x-1/2 flex-col items-center text-center md:bottom-8">
-            <button
-              type="button"
-              aria-label="Scroll to next product"
-              onClick={() => scrollToFraction(totalScenes > 1 ? 1 / (totalScenes - 1) : 1)}
-              className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:text-brass-light"
-            >
-              <span className="flex h-11 w-7 items-start justify-center rounded-full border border-brass/30 p-1.5">
-                <span className="h-2 w-2 animate-bounce rounded-full bg-brass" aria-hidden />
-              </span>
-            </button>
-            <button type="button" onClick={() => scrollToFraction(1)} className="pointer-events-auto min-h-[44px] px-3 text-[11px] tracking-[0.2em] text-muted-dim underline-offset-4 hover:text-paper hover:underline">
-              Skip products
-            </button>
-          </div>
-        )}
 
         {/* Progress rail — clickable dots on desktop */}
         <div className="absolute right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-2 md:flex" role="group" aria-label="Journey products">
@@ -338,13 +350,19 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
               type="button"
               onClick={() => scrollToFraction(totalScenes > 1 ? i / (totalScenes - 1) : 0)}
               aria-label={`Go to ${p.name}`}
-              className="grid h-11 w-11 place-items-center"
+              title={p.name}
+              aria-current={i === scene ? 'true' : undefined}
+              className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
             >
               <span
                 aria-hidden
                 className={cx(
-                  'w-[3px] rounded-full transition-all duration-500',
-                  i === scene ? 'h-10 bg-gradient-to-b from-brass-light to-brass-dark' : i < scene ? 'h-8 bg-brass/60' : 'h-8 bg-white/15',
+                  'rounded-full transition-all duration-500',
+                  i === scene
+                    ? 'h-10 w-[6px] bg-gradient-to-b from-brass-light to-brass-dark'
+                    : i < scene
+                      ? 'h-8 w-[5px] bg-brass/70'
+                      : 'h-8 w-[5px] bg-white/25',
                 )}
               />
             </button>
@@ -352,14 +370,15 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
           <span className="mt-1 text-[11px] tracking-[0.2em] text-muted-dim">{sceneCountLabel}</span>
         </div>
       </div>
+      <QuoteRequestModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
     </div>
   );
 }
 
-function FallbackBolt() {
+function FallbackBolt({ onQuote }: { onQuote: () => void }) {
   return (
     <div className="flex flex-col items-center gap-4">
-      <svg width="420" height="220" viewBox="0 0 420 260" role="presentation" className="max-w-full">
+      <svg width="560" height="300" viewBox="0 0 420 260" role="presentation" className="max-w-full">
         <defs>
           <linearGradient id="fb" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#E2E5E8" />
@@ -383,7 +402,9 @@ function FallbackBolt() {
       </svg>
       <div className="flex flex-wrap justify-center gap-3">
         <Link to="/products" className="btn-primary">Explore products</Link>
-        <Link to="/quote" className="btn-ghost">Request a quote</Link>
+        <button type="button" onClick={onQuote} className="btn-ghost">
+          Request a quote
+        </button>
       </div>
     </div>
   );
