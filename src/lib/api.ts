@@ -214,7 +214,7 @@ export type QuoteRequestRecord = QuotePayload & {
   updatedAt: string;
 };
 
-export type UnreadSummary = { orders: number; quotes: number; total: number };
+export type UnreadSummary = { orders: number; quotes: number; enquiries: number; total: number };
 
 export const placeOrder = (payload: OrderCreate) =>
   request<Order>('/api/orders', { method: 'POST', body: payload });
@@ -232,6 +232,32 @@ export async function submitQuote(payload: QuotePayload, drawing?: File | null):
 export const fetchQuote = (quoteNumber: string, email: string) =>
   request<QuoteRequestRecord>(`/api/quotes/${encodeURIComponent(quoteNumber)}?email=${encodeURIComponent(email)}`);
 
+/* ---- Business (B2B) enquiries ---- */
+export type EnquiryPayload = {
+  contactName: string;
+  company: string;
+  email: string;
+  phone: string;
+  website: string;
+  industry: string;
+  country: string;
+  annualVolume: string;
+  productInterest: string;
+  message: string;
+};
+
+export type EnquiryRecord = EnquiryPayload & {
+  id: number;
+  enquiryNumber: string;
+  status: 'new' | 'contacted' | 'quoted' | 'closed';
+  isRead: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export const submitEnquiry = (payload: EnquiryPayload) =>
+  request<EnquiryRecord>('/api/enquiries', { method: 'POST', body: payload });
+
 /* ---- Admin commerce ---- */
 export const adminSummary = () => request<UnreadSummary>('/api/admin/summary', { auth: true });
 export const adminMarkAllRead = () =>
@@ -247,3 +273,8 @@ export const adminUpdateQuote = (id: number, status: QuoteRequestRecord['status'
 export const adminMarkQuoteRead = (id: number) =>
   request<QuoteRequestRecord>(`/api/admin/quotes/${id}/read`, { method: 'POST', auth: true });
 export const quoteAttachmentUrl = (id: number) => apiUrl(`/api/admin/quotes/${id}/attachment`);
+export const adminListEnquiries = () => request<EnquiryRecord[]>('/api/admin/enquiries', { auth: true });
+export const adminUpdateEnquiry = (id: number, status: EnquiryRecord['status']) =>
+  request<EnquiryRecord>(`/api/admin/enquiries/${id}`, { method: 'PATCH', body: { status }, auth: true });
+export const adminMarkEnquiryRead = (id: number) =>
+  request<EnquiryRecord>(`/api/admin/enquiries/${id}/read`, { method: 'POST', auth: true });
