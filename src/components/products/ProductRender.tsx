@@ -148,6 +148,7 @@ export function ProductRender({
           src={resolveMedia(renderKey)}
           alt={`${name} — product photo`}
           loading="lazy"
+          decoding="async"
           width={320}
           height={220}
           onError={() => setImgOk(false)}

@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 STOCK_STATUSES = {"in-stock", "low-stock", "made-to-order", "quote-only"}
 ORDER_STATUSES = {"new", "confirmed", "packed", "shipped", "delivered", "cancelled"}
 QUOTE_STATUSES = {"new", "contacted", "quoted", "closed"}
+ENQUIRY_STATUSES = {"new", "contacted", "quoted", "closed"}
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 
@@ -98,7 +99,7 @@ class ProductIn(BaseModel):
     availableSizes: list[str] = []
     price: float | None = None
     currency: str = "INR"
-    moq: int = 1
+    moq: int = 100
     stockStatus: str = "in-stock"
     images: list[str] = []
     modelPath: str | None = None
@@ -137,7 +138,7 @@ class ProductIn(BaseModel):
 class OrderLineIn(BaseModel):
     productId: str
     variant: str = ""
-    qty: int = Field(gt=0, le=9999)
+    qty: int = Field(ge=100, le=100000)
 
     @field_validator("productId")
     @classmethod
@@ -280,9 +281,76 @@ class QuoteStatusIn(BaseModel):
         return v
 
 
+# ---- Business (B2B) enquiries ----
+class EnquiryCreate(BaseModel):
+    contactName: str
+    company: str
+    email: str
+    phone: str = ""
+    website: str = ""
+    industry: str = ""
+    country: str = "India"
+    annualVolume: str = ""
+    productInterest: str = ""
+    message: str
+
+    @field_validator("contactName", "company", "message", mode="before")
+    @classmethod
+    def _required(cls, v: str) -> str:
+        if not str(v or "").strip():
+            raise ValueError("Field must not be blank")
+        return str(v).strip()
+
+    @field_validator("email")
+    @classmethod
+    def _email(cls, v: str) -> str:
+        email = str(v or "").strip().lower()
+        if not EMAIL_RE.match(email):
+            raise ValueError("Enter a valid email address")
+        return email
+
+    @field_validator("phone", "website", "industry", "country", "annualVolume", "productInterest", mode="before")
+    @classmethod
+    def _strip_optional(cls, v: str) -> str:
+        return str(v or "").strip()
+
+
+class EnquiryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    enquiryNumber: str
+    status: str
+    contactName: str
+    company: str
+    email: str
+    phone: str
+    website: str
+    industry: str
+    country: str
+    annualVolume: str
+    productInterest: str
+    message: str
+    isRead: bool
+    createdAt: datetime
+    updatedAt: datetime
+
+
+class EnquiryStatusIn(BaseModel):
+    status: str
+
+    @field_validator("status")
+    @classmethod
+    def _valid(cls, v: str) -> str:
+        if v not in ENQUIRY_STATUSES:
+            raise ValueError(f"status must be one of {sorted(ENQUIRY_STATUSES)}")
+        return v
+
+
 class UnreadSummary(BaseModel):
     orders: int
     quotes: int
+    enquiries: int = 0
     total: int
 
 

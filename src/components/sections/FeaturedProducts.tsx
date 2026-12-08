@@ -16,8 +16,8 @@ export function FeaturedProducts() {
             <p className="eyebrow" data-reveal>Fast movers · 07</p>
             <h2 className="display-section mt-3 text-balance" data-reveal>Stock the <span className="serif-accent brass-text">essentials.</span></h2>
             <p className="mt-3 max-w-xl text-[14px] text-muted" data-reveal>
-              The most-requested sizes across the M2–M8 range. Each card shows its INR price, MOQ and
-              stock state — add the minimum quantity in one click.
+              The most-requested sizes across every fastener family. Each card shows its INR price, MOQ 100,
+              Standard material, listed grade and stock state — add the minimum quantity in one click.
             </p>
           </div>
           <Link to="/products" className="btn-ghost" data-reveal>Shop all {products.length} →</Link>

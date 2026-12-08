@@ -8,7 +8,7 @@ const DOCS: Record<string, { title: string; body: string[] }> = {
     body: [
       '[EDITABLE PLACEHOLDER — have counsel review before launch.] Cart drafts persist in the visitor’s browser. Submitted COD orders and quote requests are stored in our backend so our team can fulfil them.',
       'Document here: data controller, purposes, lawful basis, retention, recipients (logistics/CRM), international transfers, and data-subject rights with a contact route.',
-      'Contact placeholder for privacy requests: [not provided — edit src/data/brand.ts].',
+      'Contact placeholder for privacy requests: __.',
     ],
   },
   terms: {

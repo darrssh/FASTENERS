@@ -1,13 +1,16 @@
-"""Seed the database with the existing storefront catalog.
+"""Seed the database with the storefront catalog.
 
 The catalog JSON is generated from the frontend source of truth by
-`scripts/export-seed.mjs`, so the DB starts with the exact same 41 products
-from the WELTORQUE PDF catalogue, their 6 categories and original image paths.
+`scripts/export-seed.mjs`, so the DB starts with the same 89 products and 8
+categories as the bundled catalog. `catalogVersion` lets a running deployment
+replace an older catalog on boot without wiping admin-only changes on every
+restart.
 """
 import argparse
 import json
 from pathlib import Path
 
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from .config import get_settings
@@ -49,11 +52,20 @@ def run_seed(db: Session, force: bool = False) -> dict:
     payload = load_seed_payload()
     categories = payload.get("categories", [])
     products = payload.get("products", [])
+    version = int(payload.get("catalogVersion", 1))
 
     created_categories = 0
     created_products = 0
 
-    if force:
+    # Replace when forced, when the table is empty, or when any row predates
+    # the current bundled catalogue version (older deployments have NULL).
+    stale = (
+        db.query(Product)
+        .filter(or_(Product.catalogVersion.is_(None), Product.catalogVersion != version))
+        .count()
+        > 0
+    )
+    if force or db.query(Product).count() == 0 or stale:
         db.query(Product).delete()
         db.query(Category).delete()
         db.commit()
@@ -66,7 +78,7 @@ def run_seed(db: Session, force: bool = False) -> dict:
 
     if db.query(Product).count() == 0:
         for p in products:
-            db.add(Product(**p))
+            db.add(Product(**p, catalogVersion=version))
         db.commit()
         created_products = len(products)
 

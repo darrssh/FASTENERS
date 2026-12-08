@@ -11,14 +11,14 @@ import type { Product } from './products';
  */
 const fileName = (product: Product) => product.images[0]?.split('/').pop()?.replace(/\.[^.]+$/, '') ?? product.id;
 
-/** Hex-nut overviews are PNG; every screw overview in the folder is JPG. */
+/** Hex-nut overviews are WebP (converted from 1.8 MB PNGs); every screw overview is JPG. */
 export const overviewImage = (product: Product) => {
   const base = fileName(product);
-  const extension = base.startsWith('hex-nut-') ? 'png' : 'jpg';
+  const extension = base.startsWith('hex-nut-') ? 'webp' : 'jpg';
   return `/products/catalog/overview/Images/${base}.${extension}`;
 };
 
-export const fullPageImage = (product: Product) => product.images[0] ?? '/favicon.svg';
+export const fullPageImage = (product: Product) => product.images[0] ?? '/brand/weltoq-w.png';
 
 export type RenderView = 'threequarter' | 'head' | 'side';
 export const RENDER_VIEWS: { id: RenderView; label: string }[] = [

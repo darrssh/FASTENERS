@@ -4,10 +4,10 @@ import { cx } from '../../lib/utils';
 
 const FAQS = [
   { q: 'Can I order from this site today?', a: 'Yes. Stocked lines are ordered with cash on delivery only. Your order is stored in our backend and the team is notified — no online payment is taken here.' },
-  { q: 'Are the prices, MOQs and stock real?', a: 'Yes. The INR prices, MOQ tiers and stock states are the current acting catalogue values. Technical details and images are sourced from the WELTORQUE technical reference — each product shows both a cropped overview and the original catalogue page.' },
-  { q: 'How do material, grade and finish get specified?', a: 'We do not assume them from a catalogue image. Tell us what your application needs in the quote form or order notes, and we confirm the exact material, grade and finish with you before supply.' },
-  { q: 'Can I order below the MOQ?', a: 'MOQs are set per SKU (100, 200 or 500 pcs) and the quantity controls enforce them. For smaller volumes or custom requirements, send a quote request and we will review it.' },
-  { q: 'Can I request bulk or custom fasteners?', a: 'Yes. The quote form collects the product or category, sizes, quantities, drawings, delivery location and dates. The request goes straight to our team.' },
+  { q: 'Are the prices, MOQs and stock real?', a: 'Yes. The INR prices, MOQ 100 and stock states are the current acting catalogue values. Each product shows a cropped overview and the original catalogue page with technical details and images.' },
+  { q: 'Which material do the fasteners use?', a: 'Every catalogue fastener is supplied in Standard Material (STD) — we do not substitute anodised or other unlisted materials. On each product page you can choose the listed grade (A2, A4, A4-80, AISI 302 or standard), and that grade is recorded with your cart line and order.' },
+  { q: 'How are quantity and MOQ handled?', a: 'Every SKU starts at MOQ 100 pieces. You can edit the quantity anywhere from 100 to 1,00,000 pieces in 100-piece steps, on both the product page and in the cart.' },
+  { q: 'Can I request bulk or custom fasteners?', a: 'Yes. The quote form collects the product or category, sizes, quantities, drawings, delivery location and dates. For company-level or annual-volume conversations, use the business enquiry form on the Contact page.' },
   { q: 'What if my device cannot render 3D?', a: 'The site detects missing WebGL or load failures and swaps in static product views while keeping the catalogue, prices, CTAs and navigation fully usable.' },
 ];
 

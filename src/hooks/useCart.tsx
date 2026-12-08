@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useCatalog } from './useCatalog';
+import { MAX_QTY, MIN_QTY, QTY_STEP, clampQuantity } from '../lib/quantity';
 
 export type CartLine = {
   productId: string;
@@ -22,14 +23,13 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 const KEY = 'fasteners-cart-v2';
 const LEGACY_KEY = 'tbe-cart-v1';
-const MAX_QTY = 9999;
 
 type Lookup = (id: string) => { price: number | null; moq: number } | undefined;
 
-/** Snap any requested quantity to a legal MOQ multiple for the SKU. */
+/** Snap any requested quantity to a legal MOQ multiple inside 100–1,00,000. */
 const snap = (qty: number, moq: number) => {
-  const m = Math.max(1, moq);
-  return Math.min(MAX_QTY, Math.max(m, Math.round((Number(qty) || m) / m) * m));
+  const step = Math.max(QTY_STEP, Math.max(1, moq));
+  return clampQuantity(Number(qty) || MIN_QTY, MIN_QTY, MAX_QTY, step);
 };
 
 function load(getProduct: Lookup): CartLine[] {

@@ -7,10 +7,10 @@ export function Testimonials() {
   const { products, categories } = useCatalog();
 
   const STATS = [
-    { v: String(products.length), l: 'Listed SKUs', d: 'M2–M8 socket screws, hex nuts and ultraflat heads.' },
-    { v: String(categories.length).padStart(2, '0'), l: 'Size families', d: 'M2, M3, M4, M6, M8 and ultraflat — all in one filterable range.' },
+    { v: String(products.length), l: 'Listed SKUs', d: 'Screws, washers, rivets, lock/anchor nuts, special joints and quarter-turn fasteners.' },
+    { v: String(categories.length).padStart(2, '0'), l: 'Product families', d: 'M2–M8 families plus special joints and quarter-turn — all in one filterable range.' },
     { v: '03', l: 'Views per SKU', d: 'Three technical renders plus an interactive per-product model.' },
-    { v: 'INR', l: 'Prices up front', d: 'MOQ tiers and live stock states on every listing.' },
+    { v: 'INR', l: 'Prices up front', d: 'MOQ 100 and live stock states on every listing.' },
   ];
 
   return (

@@ -18,8 +18,8 @@ import { ShowcaseSection } from '../components/sections/ShowcaseSection';
 export function HomePage({ reducedMotion, isMobile }: { reducedMotion: boolean; isMobile: boolean }) {
   useEffect(() => {
     setMeta(
-      'WELTOQ — Engineered to Hold. Built to Last. | 41 Precision Fasteners',
-      'Shop 41 WELTOQ fasteners — M2–M8 SHCS, hex nuts and ultraflat heads — with INR prices, MOQ tiers, live stock and exact catalogue specifications. Sourced from the WELTORQUE technical reference.',
+      'WELTOQ — Engineered to Hold. Built to Last. | 89 Precision Fasteners',
+      'Shop 89 WELTOQ fasteners — M2–M8 screws, washers, rivets and lock nuts plus special joints and quarter-turn fasteners — all in Standard Material (STD) with selectable grades, INR prices, MOQ 100 and live stock.',
     );
   }, []);
 

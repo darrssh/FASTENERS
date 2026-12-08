@@ -126,8 +126,8 @@ export function QuotePage() {
       <p className="eyebrow">Bulk & custom · quote request</p>
       <h1 className="display-section mt-3 text-balance">Your requirements. <span className="serif-accent brass-text">Our solutions.</span></h1>
       <p className="mt-3 max-w-2xl text-[15px] text-muted">
-        Structured quote intake for bulk and custom requirements. Required fields marked *. Tell us the
-        material, grade and finish you need — we confirm the exact specification with you before supply.
+        Structured quote intake for bulk and custom requirements. Required fields marked *. Every catalogue part
+        is Standard Material (STD); tell us which grade the joint needs and we confirm the exact specification before supply.
       </p>
 
       <form onSubmit={submit} className="card-premium mt-8 grid gap-5 p-6 md:p-8 [&>div]:min-w-0" noValidate>
@@ -159,14 +159,14 @@ export function QuotePage() {
             )}
           </Select>
           {errors.product && <p role="alert" className="text-[13px] text-red-400 md:col-span-2">{errors.product}</p>}
-          <Input label="Material / grade / finish (to confirm)" name="material" placeholder="Specify if required — we confirm exact spec" value={form.material} onChange={(e) => set('material')(e.target.value)} />
+          <Input label="Grade (Standard material is the default)" name="material" placeholder="e.g. A2, A4, A4-80, AISI 302" value={form.material} onChange={(e) => set('material')(e.target.value)} />
           <Input label="Diameter" name="diameter" placeholder="e.g. M4 (range M2–M8)" value={form.diameter} onChange={(e) => set('diameter')(e.target.value)} />
           <Input label="Length" name="length" placeholder="e.g. 25 mm" value={form.length} onChange={(e) => set('length')(e.target.value)} />
           <Input label="Quantity" name="quantity" required placeholder="e.g. 2000 pcs" value={form.quantity} onChange={(e) => set('quantity')(e.target.value)} error={errors.quantity} />
           <Input label="Required delivery date" name="deliveryDate" type="date" min={today} value={form.deliveryDate} onChange={(e) => set('deliveryDate')(e.target.value)} />
           <Input label="Delivery location" name="deliveryLocation" placeholder="City, State / PIN" value={form.deliveryLocation} onChange={(e) => set('deliveryLocation')(e.target.value)} />
         </div>
-        <Textarea label="Additional requirements" name="requirements" placeholder="Finish, standards, packaging, inspection needs…" value={form.requirements} onChange={(e) => set('requirements')(e.target.value)} />
+        <Textarea label="Additional requirements" name="requirements" placeholder="Standards, packaging, inspection needs…" value={form.requirements} onChange={(e) => set('requirements')(e.target.value)} />
         <div className="min-w-0">
           <label htmlFor="drawing" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Technical drawing / spec (PDF, PNG, JPG, STEP, DXF · ≤10 MB)</label>
           <input

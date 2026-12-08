@@ -1,0 +1,1806 @@
+===== PAGE 1
+ 
+SHCS stands for Socket Head Cap Screw. It is a metric threaded fastener featuring a cylindrical head 
+and internal hexagonal (Allen) drive. 
+Technical description 
+A Standard M2x10 SHCS is a precision metric fastener with a nominal thread diameter of 2 mm and a 
+length of 10 mm, measured from the underside of the head to the tip. 
+It is designed for secure fastening in compact mechanical assemblies where accurate positioning, 
+reliable clamping force, and limited installation space are required. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M2 (2 mm) 
+Length 
+10 mm 
+Thread pitch 
+0.4 mm 
+Head diameter 4.0 mm 
+Head height 
+2.0 mm 
+Allen key size 
+1.5 mm 
+Drive type 
+Internal Hex 
+Material 
+To be specified 
+Finish 
+To be specified 
+Common applications 
+• 
+Precision engineering assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and miniature mechanisms 
+• 
+Industrial machinery and fixtures 
+ 
+ 
+
+===== PAGE 2
+ 
+Technical description 
+A Standard M2×12 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 2 mm and a length of 12 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and is suitable for compact mechanical 
+assemblies requiring precision fastening. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M2 (2 mm) 
+Length 
+12 mm 
+Thread pitch 
+0.4 mm 
+Head diameter 4.0 mm 
+Head height 
+2.0 mm 
+Allen key size 
+1.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision engineering assemblies 
+• 
+Electronic equipment and enclosures 
+• 
+Robotics and automation systems 
+• 
+3D printers and miniature mechanisms 
+• 
+Industrial machinery and fixtures 
+ 
+ 
+
+===== PAGE 3
+ 
+Technical description 
+A Standard M2×16 SHCS (Socket Head Cap Screw) is a metric fastener with a cylindrical head and 
+internal hexagonal (Allen) drive. 
+It features a nominal thread diameter of 2 mm and a thread length of 16 mm, measured from the 
+underside of the head to the tip. It is designed for secure fastening in precision mechanical 
+assemblies, particularly where compact dimensions and reliable clamping force are required. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M2 (2 mm) 
+Length 
+16 mm 
+Thread pitch 
+0.4 mm 
+Head diameter 4.0 mm 
+Head height 
+2.0 mm 
+Allen key size 
+1.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+Common applications 
+• 
+Precision engineering assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and miniature mechanisms 
+• 
+Industrial machinery and fixtures 
+ 
+ 
+
+===== PAGE 4
+ 
+Technical description 
+A Standard M3×10 SHCS (Socket Head Cap Screw) is a metric fastener featuring a cylindrical head 
+with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 3 mm and a length of 10 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and is widely used in mechanical assemblies, 
+machinery, electronics, and precision engineering applications. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M3 (3 mm) 
+Length 
+10 mm 
+Thread pitch 
+0.5 mm 
+Head diameter 5.5 mm 
+Head height 
+3.0 mm 
+Allen key size 
+2.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+Common applications 
+• 
+General mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+ 
+ 
+
+===== PAGE 5
+ 
+Technical description 
+A Standard M3×12 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 3 mm and a length of 12 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and is suitable for mechanical assemblies 
+requiring secure fastening, precision alignment, and durability. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M3 (3 mm) 
+Length 
+12 mm 
+Thread pitch 
+0.5 mm 
+Head diameter 5.5 mm 
+Head height 
+3.0 mm 
+Allen key size 
+2.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+ 
+ 
+
+===== PAGE 6
+ 
+Technical description 
+A Standard M3×16 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 3 mm and a length of 16 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and is suitable for mechanical assemblies 
+requiring secure fastening, precision alignment, and durability. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M3 (3 mm) 
+Length 
+16 mm 
+Thread pitch 
+0.5 mm 
+Head diameter 5.5 mm 
+Head height 
+3.0 mm 
+Allen key size 
+2.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+ 
+ 
+
+===== PAGE 7
+ 
+Technical description 
+A Standard M3×20 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 3 mm and a length of 20 mm, measured from the underside of 
+the head to the tip. It provides secure clamping force and is suitable for mechanical assemblies 
+requiring reliable fastening, precision alignment, and structural stability. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M3 (3 mm) 
+Length 
+20 mm 
+Thread pitch 
+0.5 mm 
+Head diameter 5.5 mm 
+Head height 
+3.0 mm 
+Allen key size 
+2.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+ 
+ 
+
+===== PAGE 8
+ 
+Technical description 
+A Standard M3×25 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 3 mm and a length of 25 mm, measured from the underside of 
+the head to the tip. It is designed to provide secure clamping force and reliable fastening in 
+mechanical assemblies, particularly where longer thread engagement is required. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M3 (3 mm) 
+Length 
+25 mm 
+Thread pitch 
+0.5 mm 
+Head diameter 5.5 mm 
+Head height 
+3.0 mm 
+Allen key size 
+2.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 9
+ 
+Technical description 
+A Standard M3×30 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 3 mm and a length of 30 mm, measured from the underside of 
+the head to the tip. It is designed to provide secure clamping force and reliable fastening in 
+mechanical assemblies, particularly where longer thread engagement is required. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M3 (3 mm) 
+Length 
+30 mm 
+Thread pitch 
+0.5 mm 
+Head diameter 5.5 mm 
+Head height 
+3.0 mm 
+Allen key size 
+2.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 10
+ 
+Technical description 
+A Standard M3×35 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 3 mm and a length of 35 mm, measured from the underside of 
+the head to the tip. It is designed for secure fastening in mechanical assemblies where longer thread 
+engagement and reliable clamping force are required. 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M3 (3 mm) 
+Length 
+35 mm 
+Thread pitch 
+0.5 mm 
+Head diameter 5.5 mm 
+Head height 
+3.0 mm 
+Allen key size 
+2.5 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 11
+ 
+Technical description 
+A Standard M4×10 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 10 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and precision engineering applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M4 (4 mm) 
+Length 
+10 mm 
+Thread pitch 
+0.7 mm 
+Head diameter 7.0 mm 
+Head height 
+4.0 mm 
+Allen key size 
+3.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 12
+ 
+Technical description 
+A Standard M4×12 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 12 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and precision engineering applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M4 (4 mm) 
+Length 
+12 mm 
+Thread pitch 
+0.7 mm 
+Head diameter 7.0 mm 
+Head height 
+4.0 mm 
+Allen key size 
+3.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 13
+ 
+Technical description 
+A Standard M4×16 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 16 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and precision engineering applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M4 (4 mm) 
+Length 
+16 mm 
+Thread pitch 
+0.7 mm 
+Head diameter 7.0 mm 
+Head height 
+4.0 mm 
+Allen key size 
+3.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 14
+ 
+Technical description 
+A Standard M4×20 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 20 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and precision engineering applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M4 (4 mm) 
+Length 
+20 mm 
+Thread pitch 
+0.7 mm 
+Head diameter 7.0 mm 
+Head height 
+4.0 mm 
+Allen key size 
+3.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 15
+ 
+Technical description 
+A Standard M4×25 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 25 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies where longer thread engagement is required. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M4 (4 mm) 
+Length 
+25 mm 
+Thread pitch 
+0.7 mm 
+Head diameter 7.0 mm 
+Head height 
+4.0 mm 
+Allen key size 
+3.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 16
+ 
+Technical description 
+A Standard M4×30 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 30 mm, measured from the underside of 
+the head to the tip. It is designed to provide secure clamping force and reliable fastening in 
+mechanical assemblies requiring longer thread engagement. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M4 (4 mm) 
+Length 
+30 mm 
+Thread pitch 
+0.7 mm 
+Head diameter 7.0 mm 
+Head height 
+4.0 mm 
+Allen key size 
+3.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 17
+ 
+Technical description 
+A Standard M4×35 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 35 mm, measured from the underside of 
+the head to the tip. It is designed to provide secure clamping force and reliable fastening in 
+mechanical assemblies requiring longer thread engagement. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M4 (4 mm) 
+Length 
+35 mm 
+Thread pitch 
+0.7 mm 
+Head diameter 7.0 mm 
+Head height 
+4.0 mm 
+Allen key size 
+3.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 18
+ 
+Technical description 
+A Standard M6×10 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 6 mm and a length of 10 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M6 (6 mm) 
+Length 
+10 mm 
+Thread pitch 
+1.0 mm 
+Head diameter 10.0 mm 
+Head height 
+6.0 mm 
+Allen key size 
+5.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 19
+ 
+Technical description 
+A Standard M6×12 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 6 mm and a length of 12 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M6 (6 mm) 
+Length 
+12 mm 
+Thread pitch 
+1.0 mm 
+Head diameter 10.0 mm 
+Head height 
+6.0 mm 
+Allen key size 
+5.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 20
+ 
+Technical description 
+A Standard M6×16 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 6 mm and a length of 16 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M6 (6 mm) 
+Length 
+16 mm 
+Thread pitch 
+1.0 mm 
+Head diameter 10.0 mm 
+Head height 
+6.0 mm 
+Allen key size 
+5.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 21
+ 
+Technical description 
+A Standard M6×20 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 6 mm and a length of 20 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M6 (6 mm) 
+Length 
+20 mm 
+Thread pitch 
+1.0 mm 
+Head diameter 10.0 mm 
+Head height 
+6.0 mm 
+Allen key size 
+5.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 22
+ 
+Technical description 
+A Standard M6×25 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 6 mm and a length of 25 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M6 (6 mm) 
+Length 
+25 mm 
+Thread pitch 
+1.0 mm 
+Head diameter 10.0 mm 
+Head height 
+6.0 mm 
+Allen key size 
+5.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 23
+ 
+Technical description 
+A Standard M6×30 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 6 mm and a length of 30 mm, measured from the underside of 
+the head to the tip. It is designed to provide secure clamping force and reliable fastening in 
+mechanical assemblies requiring longer thread engagement. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M6 (6 mm) 
+Length 
+30 mm 
+Thread pitch 
+1.0 mm 
+Head diameter 10.0 mm 
+Head height 
+6.0 mm 
+Allen key size 
+5.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 24
+ 
+Technical description 
+A Standard M6×35 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 6 mm and a length of 35 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies requiring longer thread engagement. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M6 (6 mm) 
+Length 
+35 mm 
+Thread pitch 
+1.0 mm 
+Head diameter 10.0 mm 
+Head height 
+6.0 mm 
+Allen key size 
+5.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 25
+ 
+Technical description 
+A Standard M8×12 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 8 mm and a length of 12 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M8 (8 mm) 
+Length 
+12 mm 
+Thread pitch 
+1.25 mm 
+Head diameter 13.0 mm 
+Head height 
+8.0 mm 
+Allen key size 
+6.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 26
+ 
+Technical description 
+A Standard M8×10 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 8 mm and a length of 10 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M8 (8 mm) 
+Length 
+10 mm 
+Thread pitch 
+1.25 mm 
+Head diameter 13.0 mm 
+Head height 
+8.0 mm 
+Allen key size 
+6.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 27
+ 
+Technical description 
+A Standard M8×16 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 8 mm and a length of 16 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M8 (8 mm) 
+Length 
+16 mm 
+Thread pitch 
+1.25 mm 
+Head diameter 13.0 mm 
+Head height 
+8.0 mm 
+Allen key size 
+6.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 28
+ 
+Technical description 
+A Standard M8×20 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 8 mm and a length of 20 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M8 (8 mm) 
+Length 
+20 mm 
+Thread pitch 
+1.25 mm 
+Head diameter 13.0 mm 
+Head height 
+8.0 mm 
+Allen key size 
+6.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 29
+ 
+Technical description 
+A Standard M8×25 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 8 mm and a length of 25 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies, machinery, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M8 (8 mm) 
+Length 
+25 mm 
+Thread pitch 
+1.25 mm 
+Head diameter 13.0 mm 
+Head height 
+8.0 mm 
+Allen key size 
+6.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 30
+ 
+Technical description 
+A Standard M8×30 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 8 mm and a length of 30 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies requiring longer thread engagement. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M8 (8 mm) 
+Length 
+30 mm 
+Thread pitch 
+1.25 mm 
+Head diameter 13.0 mm 
+Head height 
+8.0 mm 
+Allen key size 
+6.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 31
+ 
+Technical description 
+A Standard M8×35 SHCS (Socket Head Cap Screw) is a metric threaded fastener featuring a 
+cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 8 mm and a length of 35 mm, measured from the underside of 
+the head to the tip. It provides reliable clamping force and secure fastening in mechanical 
+assemblies requiring longer thread engagement. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Socket Head Cap Screw 
+Standard 
+ISO 4762 / DIN 912 
+Thread diameter M8 (8 mm) 
+Length 
+35 mm 
+Thread pitch 
+1.25 mm 
+Head diameter 13.0 mm 
+Head height 
+8.0 mm 
+Allen key size 
+6.0 mm 
+Drive type 
+Internal Hex 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Precision mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics and automation equipment 
+• 
+3D printers and prototyping machines 
+• 
+Industrial machinery and fixtures 
+
+===== PAGE 32
+ 
+Technical description 
+A Standard M4×10 Ultraflat Head Fastener is a metric threaded screw featuring an extra-low-profile 
+head and an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 10 mm, measured from the underside of 
+the head to the tip. Its low-profile design makes it suitable for compact mechanical assemblies 
+where limited installation height and minimal head projection are important. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Ultraflat Head Socket Screw 
+Thread diameter M4 (4 mm) 
+Length 
+10 mm 
+Thread pitch 
+0.7 mm 
+Drive type 
+Internal Hex 
+Allen key size 
+2.5 mm 
+Head diameter Depends on head design 
+Head height 
+Depends on head design 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Low-profile mechanical assemblies 
+• 
+Precision mechanical equipment 
+• 
+Electronics and compact enclosures 
+• 
+Robotics and automation systems 
+• 
+3D printers and lightweight structures 
+
+===== PAGE 33
+ 
+Technical description 
+A Standard M4×12 Ultraflat Head Fastener is a metric threaded screw featuring an extra-low-profile, 
+wide cylindrical head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 12 mm, measured from the underside of 
+the head to the tip. Its low-profile design makes it suitable for compact mechanical assemblies 
+where reduced head projection and limited installation space are important. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Ultraflat Head Socket Screw 
+Thread diameter M4 (4 mm) 
+Length 
+12 mm 
+Thread pitch 
+0.7 mm 
+Drive type 
+Internal Hex 
+Allen key size 
+2.5 mm 
+Head diameter 8.0 mm* 
+Head height 
+1.2 mm* 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Low-profile mechanical assemblies 
+• 
+Precision mechanical equipment 
+• 
+Electronics and compact enclosures 
+• 
+Robotics and automation systems 
+• 
+3D printers and lightweight structures 
+
+===== PAGE 34
+ 
+Technical description 
+A Standard M4×16 Ultraflat Head Fastener is a metric threaded screw featuring an extra-low-profile, 
+wide head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 16 mm, measured from the underside of 
+the head to the tip. Its low-profile design makes it suitable for compact mechanical assemblies 
+where reduced head projection and limited installation space are important. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Ultraflat Head Socket Screw 
+Thread diameter M4 (4 mm) 
+Length 
+16 mm 
+Thread pitch 
+0.7 mm 
+Drive type 
+Internal Hex 
+Allen key size 
+2.5 mm 
+Head diameter 8.0 mm* 
+Head height 
+1.2 mm* 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Low-profile mechanical assemblies 
+• 
+Precision mechanical equipment 
+• 
+Electronics and compact enclosures 
+• 
+Robotics and automation systems 
+• 
+3D printers and lightweight structures 
+
+===== PAGE 35
+ 
+Technical description 
+A Standard M4×20 Ultraflat Head Fastener is a metric threaded screw featuring an extra-low-profile, 
+wide head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 20 mm, measured from the underside of 
+the head to the tip. Its low-profile design makes it suitable for compact mechanical assemblies 
+where reduced head projection and limited installation space are important. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Ultraflat Head Socket Screw 
+Thread diameter M4 (4 mm) 
+Length 
+20 mm 
+Thread pitch 
+0.7 mm 
+Drive type 
+Internal Hex 
+Allen key size 
+2.5 mm 
+Head diameter 8.0 mm* 
+Head height 
+1.2 mm* 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Low-profile mechanical assemblies 
+• 
+Precision mechanical equipment 
+• 
+Electronics and compact enclosures 
+• 
+Robotics and automation systems 
+• 
+3D printers and lightweight structures 
+
+===== PAGE 36
+ 
+Technical description 
+A Standard M4×25 Ultraflat Head Fastener is a metric threaded screw featuring an extra-low-profile, 
+wide head with an internal hexagonal (Allen) drive. 
+It has a nominal thread diameter of 4 mm and a length of 25 mm, measured from the underside of 
+the head to the tip. Its low-profile design makes it suitable for compact mechanical assemblies 
+where reduced head projection and limited installation space are important. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type 
+Ultraflat Head Socket Screw 
+Thread diameter M4 (4 mm) 
+Length 
+25 mm 
+Thread pitch 
+0.7 mm 
+Drive type 
+Internal Hex 
+Allen key size 
+2.5 mm 
+Head diameter 8.0 mm* 
+Head height 
+1.2 mm* 
+Material 
+As specified 
+Surface finish 
+As specified 
+ 
+Common applications 
+• 
+Low-profile mechanical assemblies 
+• 
+Precision mechanical equipment 
+• 
+Electronics and compact enclosures 
+• 
+Robotics and automation systems 
+• 
+3D printers and lightweight structures 
+
+===== PAGE 37
+ 
+Technical description 
+A Standard M2 Hex Nut is a metric, six-sided threaded fastener designed to mate with an M2 screw 
+or bolt. It features an internal metric thread and six external flat sides for tightening with a suitable 
+wrench or spanner. 
+It provides a reliable fastening solution for securing components in compact mechanical 
+assemblies, electronics, robotics, and precision engineering applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type Standard Hex Nut 
+Standard 
+ISO 4032 / DIN 934 
+Thread size 
+M2 (2 mm) 
+Thread pitch 0.4 mm 
+Across flats 
+4.0 mm 
+Nut thickness 1.6 mm 
+Nut type 
+Hex Nut (Full Nut) 
+Material 
+As specified 
+Surface finish As specified 
+ 
+Common applications 
+• 
+Securing M2 screws and bolts 
+• 
+Compact mechanical assemblies 
+• 
+Electronics and small enclosures 
+• 
+Robotics, drones, and miniature mechanisms 
+• 
+3D printers and precision equipment 
+
+===== PAGE 38
+ 
+Technical description 
+A Standard M3 Hex Nut is a metric, six-sided threaded fastener designed to mate with an M3 screw 
+or bolt. It features an internal metric thread and six external flat sides for tightening with a suitable 
+wrench or spanner. 
+It provides a reliable fastening solution for securing components in mechanical assemblies, 
+electronics, robotics, and precision engineering applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type Standard Hex Nut 
+Standard 
+ISO 4032 / DIN 934 
+Thread size 
+M3 (3 mm) 
+Thread pitch 0.5 mm 
+Across flats 
+5.5 mm 
+Nut thickness 2.4 mm 
+Nut type 
+Hex Nut (Full Nut) 
+Material 
+As specified 
+Surface finish As specified 
+ 
+Common applications 
+• 
+Securing M3 screws and bolts 
+• 
+General mechanical assemblies 
+• 
+Electronics and small enclosures 
+• 
+Robotics, drones, and automation systems 
+• 
+3D printers and prototype equipment 
+
+===== PAGE 39
+ 
+Technical description 
+A Standard M4 Hex Nut is a metric, six-sided threaded fastener designed to mate with an M4 screw 
+or bolt. It features an internal metric thread and six external flat sides for tightening with a suitable 
+wrench or spanner. 
+It provides a reliable fastening solution for securing components in mechanical assemblies, 
+machinery, electronics, robotics, and precision engineering applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type Standard Hex Nut 
+Standard 
+ISO 4032 / DIN 934 
+Thread size 
+M4 (4 mm) 
+Thread pitch 0.7 mm 
+Across flats 
+7.0 mm 
+Nut thickness 3.2 mm 
+Nut type 
+Hex Nut (Full Nut) 
+Material 
+As specified 
+Surface finish As specified 
+ 
+Common applications 
+• 
+Securing M4 screws and bolts 
+• 
+General mechanical assemblies 
+• 
+Electronics and electrical enclosures 
+• 
+Robotics, automation, and motion systems 
+• 
+3D printers and prototyping equipment 
+
+===== PAGE 40
+ 
+Technical description 
+A Standard M6 Hex Nut is a metric, six-sided threaded fastener designed to mate with an M6 screw 
+or bolt. It features an internal metric thread and six external flat sides for tightening with a suitable 
+wrench or spanner. 
+It provides a reliable fastening solution for securing components in mechanical assemblies, 
+machinery, structural equipment, robotics, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type Standard Hex Nut 
+Standard 
+ISO 4032 / DIN 934 
+Thread size 
+M6 (6 mm) 
+Thread pitch 1.0 mm 
+Across flats 
+10.0 mm 
+Nut thickness 5.0 mm 
+Nut type 
+Hex Nut (Full Nut) 
+Material 
+As specified 
+Surface finish As specified 
+ 
+Common applications 
+• 
+Securing M6 screws and bolts 
+• 
+General mechanical and structural assemblies 
+• 
+Machinery and equipment enclosures 
+• 
+Robotics, automation, and motion systems 
+• 
+Industrial and prototype equipment 
+
+===== PAGE 41
+ 
+Technical description 
+A Standard M8 Hex Nut is a metric, six-sided threaded fastener designed to mate with an M8 screw 
+or bolt. It features an internal metric thread and six external flat sides for tightening with a suitable 
+wrench or spanner. 
+It provides a reliable fastening solution for securing components in mechanical assemblies, 
+machinery, structural equipment, robotics, automotive, and industrial applications. 
+ 
+Technical specifications 
+Parameter 
+Specification 
+Fastener type Standard Hex Nut 
+Standard 
+ISO 4032 / DIN 934 
+Thread size 
+M8 (8 mm) 
+Thread pitch 1.25 mm 
+Across flats 
+13.0 mm 
+Nut thickness 6.5 mm 
+Nut type 
+Hex Nut (Full Nut) 
+Material 
+As specified 
+Surface finish As specified 
+ 
+Common applications 
+• 
+Securing M8 screws and bolts 
+• 
+General mechanical and structural assemblies 
+• 
+Machinery and equipment enclosures 
+• 
+Robotics, automation, and motion systems 
+• 
+Industrial, automotive, and prototype equipment 

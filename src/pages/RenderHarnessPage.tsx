@@ -2,8 +2,9 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Canvas, useThree } from '@react-three/fiber';
 import { products as staticProducts } from '../data/products';
-import { buildProductFastener, disposeProductFastener } from '../lib/productGeometry';
+import { buildProductFastener, disposeProductFastener, productFeatureSide, productFitScale } from '../lib/productGeometry';
 import { steelMaterial } from '../lib/materials';
+import { StudioLighting } from '../components/hero/HeroLighting';
 import type { RenderView } from '../data/productMedia';
 
 const CAMERA_POSITIONS: Record<RenderView, [number, number, number]> = {
@@ -12,14 +13,13 @@ const CAMERA_POSITIONS: Record<RenderView, [number, number, number]> = {
   side: [0.05, 0.25, 3.0],
 };
 
-function CameraSetter({ view }: { view: RenderView }) {
+function CameraSetter({ position }: { position: [number, number, number] }) {
   const { camera } = useThree();
   useEffect(() => {
-    const [x, y, z] = CAMERA_POSITIONS[view];
-    camera.position.set(x, y, z);
+    camera.position.set(...position);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
-  }, [camera, view]);
+  }, [camera, position]);
   return null;
 }
 
@@ -63,7 +63,10 @@ export function RenderHarnessPage() {
 
   useEffect(() => { setReady(false); }, [id, view]);
 
-  const pos = CAMERA_POSITIONS[view];
+  const fit = product ? productFitScale(product) : 1;
+  const side = product ? productFeatureSide(product) : 1;
+  const [px, py, pz] = CAMERA_POSITIONS[view];
+  const pos = [px * fit * (view === 'side' ? 1 : side), py * fit, pz * fit] as [number, number, number];
 
   return (
     <div
@@ -80,20 +83,19 @@ export function RenderHarnessPage() {
         data-render-ready={ready ? 'true' : 'false'}
         data-product-id={id}
         data-view={view}
-        style={{ width: 'min(960px, 100vw)', aspectRatio: '3 / 2', maxHeight: '100vh', position: 'relative' }}
+        style={{ width: 'min(960px, 100vw)', height: 'min(640px, 100vh)', position: 'relative' }}
       >
         <Canvas
-          dpr={[1, 2]}
+          dpr={1}
           camera={{ position: pos, fov: 35 }}
           gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }}
           style={{ width: '100%', height: '100%' }}
         >
           <Suspense fallback={null}>
-            <CameraSetter view={view} />
-            <ambientLight intensity={0.55} />
-            <directionalLight position={[4.5, 6, 3.5]} intensity={2.4} color="#fff6e3" />
-            <directionalLight position={[-5, 1.5, 2.5]} intensity={0.8} color="#dfe8f2" />
-            <directionalLight position={[-1.5, 3, -5]} intensity={1.8} color="#e8d5a3" />
+            <CameraSetter position={pos} />
+            <StudioLighting rimIntensity={2.1} shadows={false} />
+            <directionalLight position={[-4.5, 2.5, 3.5]} intensity={1.1} color="#ffffff" />
+            <directionalLight position={[-2, 1.5, -4]} intensity={0.7} color="#dfe8f2" />
             {product ? <ProductModel id={id} onReady={() => setReady(true)} /> : null}
           </Suspense>
         </Canvas>

@@ -7,7 +7,7 @@ export function BoltAnatomy() {
   const rows = [
     { part: 'BOLT', spec: 'Head · beveled edges · rolled thread', note: 'Carries the clamp load. Every socket head cap screw in the range lists its exact diameter, pitch and length.' },
     { part: 'NUT', spec: 'Chamfered hex · matched pitch', note: 'Locks the joint. Pair any screw with a matching WELTOQ hex nut from the same diameter family — M2 through M8.' },
-    { part: 'WASHER', spec: 'Flat · controlled OD/ID', note: 'Spreads bearing stress and protects the clamped surface. Select by joint geometry; grade and finish are confirmed on quote.' },
+    { part: 'WASHER', spec: 'Flat · controlled OD/ID', note: 'Spreads bearing stress and protects the clamped surface. Select by joint geometry; Standard material and grade are recorded with your order.' },
   ];
   return (
     <section ref={ref} className="relative overflow-x-clip border-t hairline" aria-label="Exploded product anatomy">
@@ -20,8 +20,8 @@ export function BoltAnatomy() {
           <h2 className="display-section mt-3 text-balance" data-reveal>Precision in <span className="serif-accent brass-text">every component.</span></h2>
           <p className="mt-4 text-[15px] text-muted" data-reveal>
             The scroll scene above separates these live. Below is the same information as plain text —
-            fully usable with 3D disabled, keyboards, and screen readers. Then shop the 41 listed fasteners
-            with prices, MOQ tiers and stock states attached.
+            fully usable with 3D disabled, keyboards, and screen readers. Then shop the 89 listed fasteners
+            with prices, MOQ 100, selectable grade and stock states attached.
           </p>
           <Link to="/products" className="btn-primary mt-6 inline-flex" data-reveal>Shop the range →</Link>
 

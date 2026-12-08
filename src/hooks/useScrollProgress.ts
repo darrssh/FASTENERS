@@ -70,33 +70,37 @@ export function useReveal<T extends HTMLElement>(enabled = true) {
           scrollTrigger: { trigger: root, start: 'top 80%' },
         },
       );
-      // Clip image wipe
-      gsap.fromTo(
-        '[data-reveal-clip]',
-        { clipPath: 'inset(8% 4% 8% 4% round 16px)', scale: 1.06, opacity: 0.4 },
-        {
-          clipPath: 'inset(0% 0% 0% 0% round 16px)',
-          scale: 1,
-          opacity: 1,
-          duration: 1.15,
-          ease: 'expo.out',
-          stagger: 0.1,
-          scrollTrigger: { trigger: root, start: 'top 78%' },
-        },
-      );
-      // Parallax layers — scoped to THIS section only. A document-wide query
-      // would attach duplicate scrub triggers (one per section) to every layer.
-      root.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
-        const speed = parseFloat(el.dataset.parallax || '-60');
+      // Clip image wipe — only if elements exist
+      const revealClipEls = root.querySelectorAll<HTMLElement>('[data-reveal-clip]');
+      if (revealClipEls.length > 0) {
         gsap.fromTo(
-          el,
-          { y: -speed },
+          revealClipEls,
+          { clipPath: 'inset(8% 4% 8% 4% round 16px)', scale: 1.06, opacity: 0.4 },
           {
-            y: speed,
-            ease: 'none',
-            scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+            clipPath: 'inset(0% 0% 0% 0% round 16px)',
+            scale: 1,
+            opacity: 1,
+            duration: 1.15,
+            ease: 'expo.out',
+            stagger: 0.1,
+            scrollTrigger: { trigger: root, start: 'top 78%' },
           },
         );
+      }
+      // Parallax layers — only if elements exist
+      root.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+        const speed = parseFloat(el.dataset.parallax || '-60');
+        if (!isNaN(speed)) {
+          gsap.fromTo(
+            el,
+            { y: -speed },
+            {
+              y: speed,
+              ease: 'none',
+              scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+            },
+          );
+        }
       });
     }, root);
     return () => ctx.revert();

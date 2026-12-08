@@ -10,8 +10,8 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..models import Category, Order, OrderItem, Product, QuoteRequest
-from ..schemas import EMAIL_RE, OrderCreate, OrderOut, QuoteOut
+from ..models import BusinessEnquiry, Category, Order, OrderItem, Product, QuoteRequest
+from ..schemas import EMAIL_RE, EnquiryCreate, EnquiryOut, OrderCreate, OrderOut, QuoteOut
 from ..utils import human_ref
 
 router = APIRouter(prefix="/api", tags=["commerce"])
@@ -50,6 +50,11 @@ def place_order(payload: OrderCreate, db: Session = Depends(get_db)) -> Order:
             raise HTTPException(
                 status.HTTP_400_BAD_REQUEST,
                 f"'{product.name}' has a minimum order quantity of {product.moq}",
+            )
+        if qty % 100 != 0:
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                f"'{product.name}' must be ordered in multiples of 100 pieces",
             )
         unit_price = round(float(product.price), 2)
         items.append(
@@ -221,3 +226,27 @@ def get_quote(
     if quote is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Quote request not found")
     return quote
+
+
+@router.post("/enquiries", response_model=EnquiryOut, status_code=status.HTTP_201_CREATED)
+def place_enquiry(payload: EnquiryCreate, db: Session = Depends(get_db)) -> BusinessEnquiry:
+    """Store a B2B enquiry from the Contact page and flag it for admin follow-up."""
+    enquiry = BusinessEnquiry(
+        enquiryNumber=human_ref("ENQ"),
+        status="new",
+        contactName=payload.contactName,
+        company=payload.company,
+        email=payload.email,
+        phone=payload.phone,
+        website=payload.website,
+        industry=payload.industry,
+        country=payload.country or "India",
+        annualVolume=payload.annualVolume,
+        productInterest=payload.productInterest,
+        message=payload.message,
+        isRead=False,
+    )
+    db.add(enquiry)
+    db.commit()
+    db.refresh(enquiry)
+    return enquiry

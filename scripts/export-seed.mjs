@@ -18,6 +18,8 @@ const cats = await load('src/data/categories.ts');
 
 const payload = {
   generatedAt: new Date().toISOString(),
+  // Bump whenever the bundled catalog changes so existing deployments reseed.
+  catalogVersion: 3,
   products,
   categories: cats.categories,
   categoryGroups: cats.categoryGroups,

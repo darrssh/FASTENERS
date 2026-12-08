@@ -1,8 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { QuoteRequestModal } from '../components/sections/QuoteRequestModal';
 import { setMeta } from '../lib/utils';
 
 export function AboutPage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   useEffect(() => {
     setMeta('About Us (Editable) | WELTOQ', 'Brand story placeholders — replace with verified company information.');
   }, []);
@@ -28,7 +31,13 @@ export function AboutPage() {
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link to="/contact" className="btn-primary">Contact us</Link>
-        <Link to="/quote" className="btn-ghost">Request a quote</Link>
+        <button
+          onClick={() => setIsModalOpen(true)}
+          className="btn-ghost"
+        >
+          Request a quote
+        </button>
+        <QuoteRequestModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       </div>
     </main>
   );

@@ -7,6 +7,7 @@ import { ProductRender } from '../components/products/ProductRender';
 import { useAuth } from '../hooks/useAuth';
 import { useCatalog } from '../hooks/useCatalog';
 import { setMeta } from '../lib/utils';
+import { clampQuantity } from '../lib/quantity';
 import {
   adminListProducts,
   adminMarkAllRead,
@@ -20,6 +21,7 @@ import {
 } from '../lib/api';
 import { AdminOrdersPanel } from './admin/AdminOrdersPanel';
 import { AdminQuotesPanel } from './admin/AdminQuotesPanel';
+import { AdminEnquiriesPanel } from './admin/AdminEnquiriesPanel';
 
 const STOCK_OPTIONS = [
   { value: 'in-stock', label: 'In stock' },
@@ -78,9 +80,9 @@ function emptyForm(category: string): FormState {
     category,
     shortDescription: '',
     fullDescription: '',
-    material: '',
-    grade: '',
-    finish: '',
+    material: 'Standard Material (STD)',
+    grade: 'Standard',
+    finish: 'Standard (as supplied)',
     diameter: '',
     length: '',
     threadType: '',
@@ -93,7 +95,7 @@ function emptyForm(category: string): FormState {
     availableSizes: '',
     price: '',
     currency: 'INR',
-    moq: '1',
+    moq: '100',
     stockStatus: 'in-stock',
     images: [],
     modelPath: '',
@@ -134,7 +136,7 @@ function productToForm(p: Product): FormState {
     availableSizes: p.availableSizes.join(', '),
     price: p.price === null || p.price === undefined ? '' : String(p.price),
     currency: p.currency || 'INR',
-    moq: String(p.moq ?? 1),
+    moq: String(p.moq ?? 100),
     stockStatus: p.stockStatus,
     images: [...p.images],
     modelPath: p.modelPath ?? '',
@@ -180,7 +182,7 @@ function formToPayload(f: FormState): Partial<Product> {
     availableSizes: splitList(f.availableSizes),
     price: f.price.trim() === '' ? null : Number(f.price),
     currency: f.currency.trim() || 'INR',
-    moq: Math.max(1, Math.floor(Number(f.moq) || 1)),
+    moq: clampQuantity(Number(f.moq) || 100),
     stockStatus: f.stockStatus as 'in-stock' | 'low-stock' | 'made-to-order' | 'quote-only',
     images: f.images,
     modelPath: f.modelPath.trim() || null,
@@ -328,7 +330,7 @@ function ImageManager({ images, onChange }: { images: string[]; onChange: (image
         {images.length === 0 && <p className="text-[13px] text-muted-dim">No images yet. Upload one or leave for the procedural fallback.</p>}
         {images.map((src, i) => (
           <div key={`${src}-${i}`} className="relative h-24 w-24 overflow-hidden rounded-lg border hairline bg-white">
-            <img src={resolveMedia(src)} alt={`Product image ${i + 1}`} className="h-full w-full object-contain p-1" />
+            <img src={resolveMedia(src)} alt={`Product image ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-contain p-1" />
             <button
               type="button"
               aria-label={`Remove image ${i + 1}`}
@@ -382,8 +384,8 @@ function AdminDashboard() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [tab, setTab] = useState<'orders' | 'quotes' | 'products'>('orders');
-  const [summary, setSummary] = useState<UnreadSummary>({ orders: 0, quotes: 0, total: 0 });
+  const [tab, setTab] = useState<'orders' | 'quotes' | 'enquiries' | 'products'>('orders');
+  const [summary, setSummary] = useState<UnreadSummary>({ orders: 0, quotes: 0, enquiries: 0, total: 0 });
   const [summaryError, setSummaryError] = useState('');
 
   const refreshSummary = useCallback(async () => {
@@ -420,7 +422,7 @@ function AdminDashboard() {
   }, [auth]);
 
   useEffect(() => {
-    setMeta('Admin · Orders, quotes & products | WELTOQ', 'Admin console for COD orders, quote requests, and catalog management.');
+    setMeta('Admin · Orders, quotes, enquiries & products | WELTOQ', 'Admin console for COD orders, quote requests, B2B enquiries, and catalog management.');
     void load();
     void refreshSummary();
   }, [load, refreshSummary]);
@@ -502,7 +504,7 @@ function AdminDashboard() {
           <p className="eyebrow">Admin · {catalog.source === 'api' ? 'Live backend' : 'Static fallback'}</p>
           <h1 className="display-section mt-3 text-[clamp(28px,4vw,48px)]">Admin console.</h1>
           <p className="mt-2 text-[14px] text-muted">
-            Signed in as <strong className="text-paper">{auth.email}</strong>. Review COD orders, quote requests, and manage the catalog.
+            Signed in as <strong className="text-paper">{auth.email}</strong>. Review COD orders, quote requests, B2B enquiries, and manage the catalog.
           </p>
         </div>
         <div className="flex gap-2">
@@ -528,6 +530,7 @@ function AdminDashboard() {
         {([
           ['orders', `Orders${summary.orders ? ` · ${summary.orders}` : ''}`],
           ['quotes', `Quotes${summary.quotes ? ` · ${summary.quotes}` : ''}`],
+          ['enquiries', `Enquiries${summary.enquiries ? ` · ${summary.enquiries}` : ''}`],
           ['products', 'Products'],
         ] as const).map(([key, label]) => (
           <button
@@ -558,6 +561,11 @@ function AdminDashboard() {
       {tab === 'quotes' && (
         <div className="mt-8">
           <AdminQuotesPanel onChanged={() => void refreshSummary()} />
+        </div>
+      )}
+      {tab === 'enquiries' && (
+        <div className="mt-8">
+          <AdminEnquiriesPanel onChanged={() => void refreshSummary()} />
         </div>
       )}
       {tab === 'products' && (
@@ -628,7 +636,7 @@ function AdminDashboard() {
             </div>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <Input label="WELTORQUE catalogue page (PDF)" name="catalogPage" inputMode="numeric" value={form.catalogPage} onChange={(e) => set('catalogPage', e.target.value)} />
+              <Input label="Catalogue page (PDF)" name="catalogPage" inputMode="numeric" value={form.catalogPage} onChange={(e) => set('catalogPage', e.target.value)} />
               <Textarea label="Catalogue intro (PDF preamble)" name="catalogIntro" rows={2} value={form.catalogIntro} onChange={(e) => set('catalogIntro', e.target.value)} />
             </div>
             <div className="mt-4">

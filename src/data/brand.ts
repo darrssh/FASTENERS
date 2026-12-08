@@ -1,14 +1,14 @@
 /**
  * Brand settings — SINGLE SOURCE OF TRUTH for business identity.
  * All values here are EDITABLE placeholders until the business owner provides real data.
- * IMPORTANT: Do not treat placeholder contact info as real. Empty strings = "not provided".
+ * IMPORTANT: Do not treat placeholder contact info as real. Empty strings mean the value is missing.
  */
 export const brand = {
   // Displayed in nav logo + footer. Single source of truth for the site name.
   brandName: 'WELTOQ',
   projectName: 'WELTOQ',
   tagline: 'Engineered to Hold. Built to Last.',
-  // Contact placeholders — all empty = not provided by business yet.
+  // Contact placeholders — leave empty until provided by the business.
   supportEmail: '',
   phone: '',
   address: '',

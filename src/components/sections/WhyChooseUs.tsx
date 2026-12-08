@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { QuoteRequestModal } from '../sections/QuoteRequestModal';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../../hooks/useScrollProgress';
 import { useCatalog } from '../../hooks/useCatalog';
@@ -5,12 +7,13 @@ import { useCatalog } from '../../hooks/useCatalog';
 export function WhyChooseUs() {
   const ref = useReveal<HTMLElement>(true);
   const { products } = useCatalog();
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
 
   const POINTS = [
-    { t: 'One indexed catalogue', d: `All ${products.length} products — socket head cap screws, hex nuts and ultraflat heads — with the exact technical spec table on every page.` },
-    { t: 'Commercial data up front', d: 'INR prices, MOQ tiers and live stock states sit next to the specs. Pick a quantity that works and see the line total before you commit.' },
-    { t: 'Specification on your terms', d: 'Material, grade and finish are confirmed on the quote, against your application — never assumed from a catalogue image.' },
-    { t: 'Two ways to buy', d: 'Cash-on-delivery for stocked lines, or a drawing-led bulk quote for custom requirements. Both go straight to our team.' },
+    { t: 'One indexed catalogue', d: `All ${products.length} products — screws, washers, rivets, lock/anchor nuts, special joints and quarter-turn fasteners — with the exact technical spec table on every page.` },
+    { t: 'Commercial data up front', d: 'INR prices, MOQ 100 and live stock states sit next to the specs. Pick 100 to 1,00,000 pieces and see the line total before you commit.' },
+    { t: 'Standard material, listed grades', d: 'Every SKU is supplied in Standard Material (STD). Choose the listed grade (A2, A4, A4-80 or AISI 302) on the product page; it is recorded with your order.' },
+    { t: 'Two ways to buy', d: 'Cash-on-delivery for stocked lines, or a drawing-led bulk quote or business enquiry for custom requirements. Both go straight to our team.' },
   ];
 
   return (
@@ -34,7 +37,12 @@ export function WhyChooseUs() {
       </div>
       <div className="mt-8 flex flex-wrap gap-3" data-reveal>
         <Link to="/products" className="btn-ghost">Browse the catalogue →</Link>
-        <Link to="/quote" className="btn-primary">Start a bulk quote</Link>
+        <button
+          onClick={() => setIsQuoteModalOpen(true)}
+          className="btn-primary"
+        >
+          Start a bulk quote
+        </button>
       </div>
     </section>
   );

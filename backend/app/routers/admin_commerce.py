@@ -8,8 +8,16 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..deps import get_current_admin
-from ..models import AdminUser, Order, QuoteRequest
-from ..schemas import OrderOut, OrderStatusIn, QuoteOut, QuoteStatusIn, UnreadSummary
+from ..models import AdminUser, BusinessEnquiry, Order, QuoteRequest
+from ..schemas import (
+    EnquiryOut,
+    EnquiryStatusIn,
+    OrderOut,
+    OrderStatusIn,
+    QuoteOut,
+    QuoteStatusIn,
+    UnreadSummary,
+)
 
 router = APIRouter(prefix="/api/admin", tags=["admin-commerce"])
 
@@ -21,7 +29,8 @@ def commerce_summary(
 ) -> UnreadSummary:
     orders = db.query(Order).filter(Order.isRead.is_(False)).count()
     quotes = db.query(QuoteRequest).filter(QuoteRequest.isRead.is_(False)).count()
-    return UnreadSummary(orders=orders, quotes=quotes, total=orders + quotes)
+    enquiries = db.query(BusinessEnquiry).filter(BusinessEnquiry.isRead.is_(False)).count()
+    return UnreadSummary(orders=orders, quotes=quotes, enquiries=enquiries, total=orders + quotes + enquiries)
 
 
 @router.post("/notifications/read-all", response_model=UnreadSummary)
@@ -31,8 +40,9 @@ def mark_all_read(
 ) -> UnreadSummary:
     db.query(Order).filter(Order.isRead.is_(False)).update({Order.isRead: True})
     db.query(QuoteRequest).filter(QuoteRequest.isRead.is_(False)).update({QuoteRequest.isRead: True})
+    db.query(BusinessEnquiry).filter(BusinessEnquiry.isRead.is_(False)).update({BusinessEnquiry.isRead: True})
     db.commit()
-    return UnreadSummary(orders=0, quotes=0, total=0)
+    return UnreadSummary(orders=0, quotes=0, enquiries=0, total=0)
 
 
 @router.get("/orders", response_model=list[OrderOut])
@@ -146,3 +156,50 @@ def quote_attachment(
         media_type=quote.attachmentContentType or "application/octet-stream",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+@router.get("/enquiries", response_model=list[EnquiryOut])
+def list_enquiries(
+    status_filter: str | None = Query(default=None, alias="status"),
+    unread: bool | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _admin: AdminUser = Depends(get_current_admin),
+) -> list[BusinessEnquiry]:
+    query = db.query(BusinessEnquiry)
+    if status_filter:
+        query = query.filter(BusinessEnquiry.status == status_filter)
+    if unread is not None:
+        query = query.filter(BusinessEnquiry.isRead.is_(not unread))
+    return query.order_by(BusinessEnquiry.createdAt.desc()).all()
+
+
+@router.patch("/enquiries/{enquiry_id}", response_model=EnquiryOut)
+def update_enquiry(
+    enquiry_id: int,
+    payload: EnquiryStatusIn,
+    db: Session = Depends(get_db),
+    _admin: AdminUser = Depends(get_current_admin),
+) -> BusinessEnquiry:
+    enquiry = db.get(BusinessEnquiry, enquiry_id)
+    if enquiry is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Business enquiry not found")
+    enquiry.status = payload.status
+    enquiry.isRead = True
+    db.commit()
+    db.refresh(enquiry)
+    return enquiry
+
+
+@router.post("/enquiries/{enquiry_id}/read", response_model=EnquiryOut)
+def mark_enquiry_read(
+    enquiry_id: int,
+    db: Session = Depends(get_db),
+    _admin: AdminUser = Depends(get_current_admin),
+) -> BusinessEnquiry:
+    enquiry = db.get(BusinessEnquiry, enquiry_id)
+    if enquiry is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Business enquiry not found")
+    enquiry.isRead = True
+    db.commit()
+    db.refresh(enquiry)
+    return enquiry

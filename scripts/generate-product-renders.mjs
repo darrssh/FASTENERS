@@ -10,8 +10,8 @@ import path from 'node:path';
 const root = process.cwd();
 const src = fs.readFileSync(path.join(root, 'src/data/products.ts'), 'utf8');
 let body = src.slice(src.indexOf('export const products'));
-body = body.slice(body.indexOf('['));
-body = body.slice(0, body.lastIndexOf('];') + 1);
+body = body.slice(body.indexOf('= [') + 2);
+body = body.slice(0, body.indexOf('\n];') + 3);
 const products = eval(body);
 
 const outDir = path.join(root, 'public/products/renders');

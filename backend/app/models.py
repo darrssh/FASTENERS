@@ -65,7 +65,7 @@ class Product(Base):
     availableSizes: Mapped[list] = mapped_column("available_sizes", JSON, default=list)
     price: Mapped[float | None] = mapped_column(Float, nullable=True)
     currency: Mapped[str] = mapped_column(String(8), default="INR")
-    moq: Mapped[int] = mapped_column(Integer, default=1)
+    moq: Mapped[int] = mapped_column(Integer, default=100)
     stockStatus: Mapped[str] = mapped_column("stock_status", String(40), default="in-stock")
 
     images: Mapped[list] = mapped_column(JSON, default=list)
@@ -86,6 +86,13 @@ class Product(Base):
 
     sample: Mapped[bool] = mapped_column(Boolean, default=False)
     featured: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    # Incremented when the bundled catalogue changes; used by the seeder to
+    # replace stale deployments without touching admin-customised rows on
+    # every restart.
+    catalogVersion: Mapped[int | None] = mapped_column(
+        "catalog_version", Integer, nullable=True
+    )
 
     createdAt: Mapped[datetime] = mapped_column(
         "created_at", DateTime(timezone=True), default=datetime.utcnow
@@ -231,3 +238,39 @@ class QuoteRequest(Base):
     @property
     def hasAttachment(self) -> bool:
         return bool(self.attachmentData)
+
+
+class BusinessEnquiry(Base):
+    """B2B enquiry submitted from the Contact page.
+
+    Kept separate from quote requests: an enquiry is a company-level
+    conversation (volume, industry, product interest), while a quote is a
+    line-item request for a specific part. Both feed the admin inbox.
+    """
+
+    __tablename__ = "business_enquiries"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    enquiryNumber: Mapped[str] = mapped_column(
+        "enquiry_number", String(40), unique=True, index=True
+    )
+    status: Mapped[str] = mapped_column(String(30), default="new", index=True)
+
+    contactName: Mapped[str] = mapped_column("contact_name", String(200))
+    company: Mapped[str] = mapped_column(String(200))
+    email: Mapped[str] = mapped_column(String(200), index=True)
+    phone: Mapped[str] = mapped_column(String(40), default="")
+    website: Mapped[str] = mapped_column(String(300), default="")
+    industry: Mapped[str] = mapped_column(String(120), default="")
+    country: Mapped[str] = mapped_column(String(80), default="")
+    annualVolume: Mapped[str] = mapped_column("annual_volume", String(120), default="")
+    productInterest: Mapped[str] = mapped_column("product_interest", String(300), default="")
+    message: Mapped[str] = mapped_column(Text, default="")
+
+    isRead: Mapped[bool] = mapped_column("is_read", Boolean, default=False)
+    createdAt: Mapped[datetime] = mapped_column(
+        "created_at", DateTime(timezone=True), default=datetime.utcnow, index=True
+    )
+    updatedAt: Mapped[datetime] = mapped_column(
+        "updated_at", DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow
+    )

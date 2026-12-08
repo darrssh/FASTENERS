@@ -25,7 +25,7 @@ export function ProductsPage() {
   const wasOpen = useRef(false);
 
   useEffect(() => {
-    setMeta(`Product Catalog — ${products.length} Precision Fasteners | WELTOQ`, `Search, filter and sort ${products.length} WELTOQ fasteners — M2–M8 SHCS, hex nuts and ultraflat heads — with INR prices, MOQ tiers and live stock.`);
+    setMeta(`Product Catalog — ${products.length} Precision Fasteners | WELTOQ`, `Search, filter and sort ${products.length} WELTOQ fasteners — screws, washers, rivets, lock/anchor nuts, special joints and quarter-turn — all Standard Material (STD) with selectable grades, INR prices and MOQ 100.`);
   }, []);
 
   // URL → filters: reset to defaults when a param is REMOVED (Back button,
@@ -113,12 +113,12 @@ export function ProductsPage() {
 
   return (
     <main className="studio-bg shell pb-20 pt-28">
-      <p className="eyebrow">Catalog · {products.length} products · INR pricing · MOQ tiers</p>
+      <p className="eyebrow">Catalog · {products.length} products · Standard material · MOQ 100</p>
       <h1 className="display-section mt-3 text-balance">Every fastener. <span className="serif-accent brass-text">One system.</span></h1>
       <p className="mt-3 max-w-2xl text-[15px] text-muted">
         Search by name, SKU, size or category. Filters and sorting update the grid live. All {products.length}
-        listings are sourced from the WELTORQUE technical reference, with cropped product overviews, the
-        original catalogue page, exact specifications, prices, MOQs and stock states.
+        listings include cropped product overviews, the
+        original catalogue page, exact specifications, Standard material, selectable grades, prices, MOQ 100 and stock states.
       </p>
 
       <div className="mt-6 flex flex-col gap-3 md:flex-row">
@@ -126,7 +126,7 @@ export function ProductsPage() {
           <Input
             label="Search products"
             name="catalog-search"
-            placeholder="M4, SHCS, hex nut, ultraflat, SKU…"
+            placeholder="M4, Phillips, washer, nyloc, quarter-turn, SKU…"
             value={filters.query}
             onChange={(e) => onSearchInput(e.target.value)}
           />

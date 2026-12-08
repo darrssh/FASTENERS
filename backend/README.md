@@ -1,11 +1,13 @@
 # WELTOQ API (Python + FastAPI + PostgreSQL)
 
 Backend for the WELTOQ storefront. It holds the catalog in PostgreSQL,
-seeds the 41 WELTORQUE PDF products / 6 categories, exposes public read APIs
-for the storefront, stores COD orders and quote requests, and exposes admin-only
-APIs (JWT auth) used by the `/admin` page in the React app. Admin notification is
-in-app only (unread badge + Orders/Quotes panels); no email/SMTP/WhatsApp or
-online payment integration is configured.
+seeds the 89-product catalog (41 original WELTORQUE PDF pages + 48 pages from the updated
+`Weltorque cat (updated).pdf`)
+across 8 categories, exposes public read APIs for the storefront, stores COD
+orders, quote requests and B2B business enquiries, and exposes admin-only APIs
+(JWT auth) used by the `/admin` page in the React app. Admin notification is
+in-app only (unread badge + Orders/Quotes/Enquiries panels); no
+email/SMTP/WhatsApp or online payment integration is configured.
 
 ## Endpoints
 
@@ -20,6 +22,7 @@ online payment integration is configured.
 | GET | `/api/orders/{order_number}?email=` | – | Look up an order by reference + email |
 | POST | `/api/quotes` | – | Submit a quote request (multipart, optional drawing) |
 | GET | `/api/quotes/{quote_number}?email=` | – | Look up a quote by reference + email |
+| POST | `/api/enquiries` | – | Submit a B2B business enquiry |
 | POST | `/api/auth/login` | – | Admin login → JWT |
 | GET | `/api/auth/me` | admin | Current admin |
 | GET | `/api/admin/products` | admin | List all products |
@@ -27,8 +30,8 @@ online payment integration is configured.
 | PUT | `/api/admin/products/{id}` | admin | Update product |
 | DELETE | `/api/admin/products/{id}` | admin | Delete product |
 | POST | `/api/admin/uploads` | admin | Upload product image (multipart) |
-| GET | `/api/admin/summary` | admin | Unread order/quote counts (notification badge) |
-| POST | `/api/admin/notifications/read-all` | admin | Mark all orders/quotes as read |
+| GET | `/api/admin/summary` | admin | Unread order/quote/enquiry counts (notification badge) |
+| POST | `/api/admin/notifications/read-all` | admin | Mark all orders, quotes and enquiries as read |
 | GET | `/api/admin/orders` | admin | List COD orders |
 | PATCH | `/api/admin/orders/{id}` | admin | Update order status (marks read) |
 | POST | `/api/admin/orders/{id}/read` | admin | Mark one order as read |
@@ -36,6 +39,9 @@ online payment integration is configured.
 | PATCH | `/api/admin/quotes/{id}` | admin | Update quote status (marks read) |
 | POST | `/api/admin/quotes/{id}/read` | admin | Mark one quote as read |
 | GET | `/api/admin/quotes/{id}/attachment` | admin | Download a stored drawing |
+| GET | `/api/admin/enquiries` | admin | List B2B business enquiries |
+| PATCH | `/api/admin/enquiries/{id}` | admin | Update enquiry status (marks read) |
+| POST | `/api/admin/enquiries/{id}/read` | admin | Mark one enquiry as read |
 
 Interactive docs: `/docs` (Swagger UI) and `/redoc`.
 
@@ -51,9 +57,10 @@ uvicorn app.main:app --reload  # http://localhost:8000/docs
 ```
 
 On first boot it creates all tables (catalog, stored images, orders, order items,
-quote requests), seeds the catalog from `seed/seed_data.json`, and creates the admin
-user from `ADMIN_EMAIL`/`ADMIN_PASSWORD`. Existing databases get new tables on restart
-via `Base.metadata.create_all()`; no manual SQL is required.
+quote requests, business enquiries), seeds the catalog from `seed/seed_data.json`,
+and creates the admin user from `ADMIN_EMAIL`/`ADMIN_PASSWORD`. Existing databases
+get new tables and columns on restart via `Base.metadata.create_all()` and
+`app.migrations`; no manual SQL is required.
 
 Orders store the customer/delivery snapshot, server-computed totals, COD status, and
 an `isRead` flag for the in-app admin notification. The browser sends only product IDs
@@ -66,10 +73,11 @@ Re-seed from scratch:
 python -m app.seed --force
 ```
 
-Existing SQLite databases are migrated automatically on startup: the
-`catalog_page`, `catalog_intro` and `applications` columns are added once, and
-the first boot after the migration re-seeds from `seed/seed_data.json`. You do
-not need to delete `fasteners.db` manually.
+Existing databases are migrated automatically on startup: missing catalog
+columns (`catalog_page`, `catalog_intro`, `applications`, `catalog_version`) and
+the `business_enquiries` table are added once. Rows seeded before the current
+`catalogVersion` are replaced on boot so an existing deployment picks up all 89
+products. You do not need to delete `fasteners.db` manually.
 
 The seed file is generated from the frontend source of truth with:
 

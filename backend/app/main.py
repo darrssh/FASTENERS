@@ -35,8 +35,8 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="WELTOQ API",
-    description="Backend for the WELTOQ storefront — catalog, COD orders, quotes, and admin management.",
-    version="1.1.0",
+    description="Backend for the WELTOQ storefront — catalog, COD orders, quotes, B2B enquiries, and admin management.",
+    version="1.2.0",
     lifespan=lifespan,
 )
 

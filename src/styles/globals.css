@@ -238,10 +238,36 @@ h1, h2, h3, h4 {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
+/* Products mega-menu panel: slim dark scrollbar (never the bright native bar)
+   and a short settle-in so the panel doesn't pop against the page. */
+.mega-scroll { scrollbar-width: thin; scrollbar-color: #2c333c transparent; }
+.mega-scroll::-webkit-scrollbar { width: 6px; }
+.mega-scroll::-webkit-scrollbar-track { background: transparent; }
+.mega-scroll::-webkit-scrollbar-thumb { background: #2c333c; border: none; border-radius: 999px; }
+@keyframes mega-menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mega-menu-enter { animation: mega-menu-in 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .mega-menu-enter { animation: none; }
+}
+
 /* scroll reveal helpers */
 .reveal-clip { clip-path: inset(0 0 100% 0); }
 .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
+
+/* The footer stays mounted across client-side route changes. Its entrance is
+   deliberately CSS-only: a ScrollTrigger-tied reveal kept a stale position
+   after navigation and left the footer content stuck at opacity:0. */
+.footer-enter { animation: footer-enter 0.55s ease-out; }
+@keyframes footer-enter {
+  /* Never animate opacity here: the footer must remain visible at every
+     frame, including the first one after a client-side navigation. */
+  from { transform: translateY(14px); }
+  to { transform: translateY(0); }
+}
 
 .card-hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
 .img-zoom img, .img-zoom svg { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
@@ -262,4 +288,59 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .footer-enter { animation: none !important; }
+  /* The hero entrance (and with it the fade of this cover) is skipped under
+     reduced motion — drop the cover instead of leaving the hero hidden. */
+  [data-hero-veil] { display: none; }
+}
+
+/* ── Nut & bolt loader ────────────────────────────────────────────────────
+   In-app twin of the cold-load overlay in index.html: same fastener, same
+   choreography (washer seats → nut screws on → torque settle), looping for
+   route transitions and 3D-viewer placeholders. */
+.nb-loader { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.nb-art { display: block; max-width: 100%; height: auto; overflow: visible; }
+.nb-rig { animation: nbCycle 2600ms ease-in-out infinite both; }
+.nb-washer, .nb-nut { transform-box: fill-box; transform-origin: center; will-change: transform; }
+.nb-washer { animation: nbWasher 2600ms cubic-bezier(.33,.02,.2,1) infinite both; }
+.nb-nut { animation: nbNut 2600ms cubic-bezier(.33,.02,.22,1) infinite both; }
+.nb-pulse { transform-box: fill-box; transform-origin: center; animation: nbPulse 2600ms ease-out infinite both; }
+.nb-label {
+  margin: 4px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+.nb-viewer .nb-label { font-size: 10px; letter-spacing: 0.14em; color: var(--dim); }
+
+@keyframes nbCycle {
+  0% { opacity: 0; }
+  8%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes nbWasher {
+  0%, 10% { transform: translateX(340px); }
+  32% { transform: translateX(0); }
+  36% { transform: translateX(-7px); }
+  40%, 100% { transform: translateX(0); }
+}
+@keyframes nbNut {
+  0%, 32% { transform: translateX(306px) rotate(0deg); }
+  86% { transform: translateX(0) rotate(-940deg); }
+  92%, 100% { transform: translateX(0) rotate(-990deg); }
+}
+@keyframes nbPulse {
+  0%, 86% { transform: scale(.6); opacity: 0; }
+  90% { opacity: .45; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-rig { animation: none; opacity: 1; }
+  .nb-washer, .nb-nut, .nb-pulse { animation: none; }
+  .nb-washer { transform: translateX(0); }
+  .nb-nut { transform: translateX(0) rotate(-990deg); }
+  .nb-pulse { opacity: 0; }
 }

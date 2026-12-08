@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import { buildHelicalThread } from './threadGeometry';
 
 /**
  * Procedural fastener geometry foundry (§7, §29).
- * Real thread geometry (helical TubeGeometry), beveled hex heads, separate
+ * Real helical thread ridge, beveled hex heads, separate
  * bolt / nut / washer objects ready for scroll animation. No external GLBs,
  * no license risk, zero broken model paths. Generator code IS the deliverable.
  */
@@ -25,25 +26,6 @@ export const WASHER_ASSEMBLED_X = -1.52;
 export const NUT_LOOSENED_X = 1.15;
 export const NUT_EXPLODED_X = 2.5;
 export const WASHER_EXPLODED_X = 0.95;
-
-class HelixCurve extends THREE.Curve<THREE.Vector3> {
-  constructor(
-    private radius: number,
-    private y0: number,
-    private y1: number,
-    private turns: number,
-  ) {
-    super();
-  }
-  override getPoint(t: number, target = new THREE.Vector3()): THREE.Vector3 {
-    const a = t * this.turns * Math.PI * 2;
-    return target.set(
-      Math.cos(a) * this.radius,
-      this.y0 + (this.y1 - this.y0) * t,
-      Math.sin(a) * this.radius,
-    );
-  }
-}
 
 function chamferedHexHead(af: number, height: number, material: THREE.Material): THREE.Group {
   const g = new THREE.Group();
@@ -79,25 +61,35 @@ export function buildBolt(material: THREE.Material, detail: 'high' | 'low' = 'hi
 
   // Smooth shank (upper) + threaded core (lower)
   const shankLen = shaftLen - threadLen;
+  const threadDepth = Math.min(shaftR * 0.16, THREAD_PITCH * 0.46);
+  const coreR = shaftR - threadDepth;
   const shank = new THREE.Mesh(new THREE.CylinderGeometry(shaftR, shaftR, shankLen, 48), material);
   shank.position.y = shaftLen / 2 - shankLen / 2;
   shank.castShadow = true;
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(shaftR * 0.94, shaftR * 0.94, threadLen, 48), material);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(coreR, coreR, threadLen, 48), material);
   core.position.y = -shaftLen / 2 + threadLen / 2;
   core.castShadow = true;
   group.add(shank, core);
 
-  // Real helical thread ridge — tubular segments scale with detail (mobile LOD).
-  const turns = threadLen / THREAD_PITCH;
-  const helix = new HelixCurve(shaftR * 0.97, -shaftLen / 2, -shaftLen / 2 + threadLen, turns);
-  const radialSegs = detail === 'low' ? 7 : 10;
-  const tubularSegs = Math.floor(turns * (detail === 'low' ? 14 : 28));
-  const thread = new THREE.Mesh(new THREE.TubeGeometry(helix, tubularSegs, THREAD_PITCH * 0.32, radialSegs, false), material);
+  // Real helical thread ridge with a trapezoidal profile (not a coil spring).
+  const thread = new THREE.Mesh(
+    buildHelicalThread({
+      coreRadius: coreR,
+      depth: threadDepth,
+      pitch: THREAD_PITCH,
+      length: threadLen,
+      start: -shaftLen / 2,
+      axis: 'y',
+      stepsPerTurn: detail === 'low' ? 14 : 26,
+      maxSteps: detail === 'low' ? 360 : 720,
+    }),
+    material,
+  );
   thread.castShadow = true;
   group.add(thread);
 
   // Chamfered tip
-  const tip = new THREE.Mesh(new THREE.CylinderGeometry(shaftR * 0.94, shaftR * 0.7, 0.18, 48), material);
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(coreR, shaftR * 0.66, 0.18, 48), material);
   tip.position.y = -shaftLen / 2 - 0.09;
   group.add(tip);
 

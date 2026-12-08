@@ -15,6 +15,7 @@ PRODUCT_COLUMNS = {
     "catalog_page": ("INTEGER", "INTEGER"),
     "catalog_intro": ("TEXT NOT NULL DEFAULT ''", "TEXT NOT NULL DEFAULT ''"),
     "applications": ("JSON NOT NULL DEFAULT '[]'", "JSON NOT NULL DEFAULT '[]'::json"),
+    "catalog_version": ("INTEGER", "INTEGER"),
 }
 
 

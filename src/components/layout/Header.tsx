@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { brand } from '../../data/brand';
 import type { Product } from '../../data/products';
 import { resolveMedia } from '../../lib/api';
 import { useCatalog } from '../../hooks/useCatalog';
 import { useCart } from '../../hooks/useCart';
-import { cx, lockBodyScroll, unlockBodyScroll } from '../../lib/utils';
+import { cx, assetUrl, lockBodyScroll, unlockBodyScroll } from '../../lib/utils';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
+import { QuoteRequestModal } from '../sections/QuoteRequestModal';
 
 type MenuCategory = {
   id: string;
@@ -29,7 +29,7 @@ function MenuThumb({ product, size = 36 }: { product: Product; size?: number }) 
     <img
       src={resolveMedia(src)}
       alt=""
-      loading="lazy"
+      loading="lazy" decoding="async"
       onError={() => setFailed(true)}
       style={box}
       className="shrink-0 rounded-md border hairline bg-white object-contain p-0.5"
@@ -41,10 +41,12 @@ export function Header({ onSearch }: { onSearch: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // Set when the menu is opened via keyboard (ArrowDown) so focus can move into it.
   const focusPanelOnOpen = useRef(false);
   const location = useLocation();
   const cart = useCart();
@@ -87,6 +89,36 @@ export function Header({ onSearch }: { onSearch: () => void }) {
   const featured = products.find((p) => p.featured) ?? products[0];
   const productsActive = location.pathname.startsWith('/products');
 
+  // Mega-menu balance: the group with the most categories (Precision
+  // Fasteners) anchors the wide left column; the remaining groups stack
+  // full-width in the right column so single-tile groups leave no dead
+  // space. An odd tile count in the lead group gets an "All …" filler
+  // tile so its last row is complete instead of half-empty.
+  const groupsWithCats = menuGroups
+    .map((group) => ({ group, cats: menuCategories.filter((c) => c.group === group) }))
+    .filter((x) => x.cats.length > 0);
+  const leadGroup =
+    groupsWithCats.reduce<typeof groupsWithCats[number] | null>(
+      (best, cur) => (!best || cur.cats.length > best.cats.length ? cur : best),
+      null,
+    );
+  const restGroups = leadGroup ? groupsWithCats.filter((x) => x !== leadGroup) : [];
+  const leadTotal = leadGroup ? leadGroup.cats.reduce((sum, c) => sum + c.products.length, 0) : 0;
+
+  const categoryTile = (c: MenuCategory) => (
+    <Link
+      key={c.id}
+      to={`/products?category=${encodeURIComponent(c.id)}`}
+      onClick={closeMega}
+      className="group/cat flex min-w-0 items-center justify-between gap-2 rounded-xl border hairline bg-white/[0.02] px-4 py-3 transition-colors hover:border-brass/40 hover:bg-white/[0.04]"
+    >
+      <span className="truncate font-display text-[13px] font-semibold text-paper transition-colors group-hover/cat:text-brass-light">
+        {c.name}
+      </span>
+      <span className="shrink-0 text-[11px] tabular-nums text-muted-dim">{c.products.length}</span>
+    </Link>
+  );
+
   // Touch laptops fire mouseenter on first tap AND click — gate hover-open
   // to fine pointers so a tap doesn't open-then-instantly-close the menu.
   const hoverOpen = () => {
@@ -128,19 +160,26 @@ export function Header({ onSearch }: { onSearch: () => void }) {
     return () => document.removeEventListener('focusin', onFocus);
   }, [mega]);
 
-  // ArrowDown from the trigger moves focus into the panel once it is mounted.
+  // Move focus into the panel only when opened via keyboard intent (ArrowDown).
+  // Hover/focus opens should not steal focus from the trigger.
   useEffect(() => {
     if (!mega || !focusPanelOnOpen.current) return;
     focusPanelOnOpen.current = false;
-    panelRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
+    const firstLink = panelRef.current?.querySelector<HTMLElement>('a[href]');
+    firstLink?.focus();
   }, [mega]);
 
   useEffect(() => {
     if (!mega && !mobile) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setMega(false);
-        closeMobile();
+        if (mega) {
+          const active = document.activeElement as Node | null;
+          const focusInMenu = !!active && (triggerRef.current?.contains(active) || panelRef.current?.contains(active));
+          setMega(false);
+          if (focusInMenu) triggerRef.current?.querySelector<HTMLElement>('button')?.focus();
+        }
+        if (mobile) closeMobile();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -159,7 +198,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       const p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
       // Progress is visual-only: write it straight to the DOM so a scroll
-      // doesn't re-render the header (and the 41-product mega menu).
+      // doesn't re-render the header (and the 89-product mega menu).
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
     };
     const fn = () => {
@@ -195,42 +234,77 @@ export function Header({ onSearch }: { onSearch: () => void }) {
         <div className="h-[2px] w-full bg-white/5" aria-hidden>
           <div ref={progressRef} className="h-full w-full origin-left bg-gradient-to-r from-brass-dark via-brass to-brass-light" style={{ transform: 'scaleX(0)' }} />
         </div>
-        <div className="shell flex h-[68px] items-center justify-between gap-3 sm:gap-4">
-          <Link to="/" className="group flex min-h-[44px] min-w-0 items-center gap-2 sm:gap-3" aria-label="WELTOQ — home">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-brass/30 bg-gradient-to-br from-white/10 to-transparent shadow-premium transition-transform duration-300 group-hover:rotate-6">
-              <svg width="24" height="24" viewBox="0 0 34 34" aria-hidden>
-                <polygon points="9,3 23,3 29,9 29,23 23,29 9,29 3,23 3,9" fill="none" stroke="#E8D5A3" strokeWidth={2.5} />
-                <circle cx="17" cy="17" r="5.5" fill="none" stroke="#C9A86A" strokeWidth={2.5} />
-              </svg>
-            </span>
-            <span className="min-w-0 leading-tight">
-              <span className="block font-display text-[13px] font-bold tracking-[0.18em]">WELTOQ</span>
-              <span className="hidden truncate text-[10px] tracking-[0.14em] text-muted sm:block">{brand.tagline.toUpperCase()} · {products.length} PRODUCTS</span>
+        <div className="shell flex h-[68px] items-center justify-between gap-3 sm:gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-4">
+          <Link to="/" className="flex min-h-[44px] min-w-0 shrink-0 items-center justify-self-start" aria-label="WELTOQ — precision fasteners, home">
+            {/* Mobile: W mark only. Desktop (sm+): full lockup (W + wordmark) at
+                the supplied proportions. Both W marks carry data-brand-mark — the
+                boot loader flies the W into whichever one is actually laid out. */}
+            <img
+              src={assetUrl('/brand/weltoq-w.webp')}
+              alt=""
+              width={256}
+              height={176}
+              decoding="async"
+              data-brand-mark
+              className="h-9 w-auto shrink-0 sm:hidden"
+            />
+            <span
+              className="relative hidden h-9 w-auto shrink-0 sm:block sm:h-10"
+              style={{ aspectRatio: '2010 / 366' }}
+              aria-hidden="true"
+            >
+              <img
+                src={assetUrl('/brand/weltoq-w.webp')}
+                alt=""
+                width={256}
+                height={176}
+                decoding="async"
+                data-brand-mark
+                className="absolute left-0 top-0 h-full w-[26.418%]"
+              />
+              <img
+                src={assetUrl('/brand/weltoq-word.webp')}
+                alt=""
+                width={1100}
+                height={212}
+                decoding="async"
+                className="absolute left-[23.433%] top-[17.76%] h-[81.148%] w-[76.567%]"
+              />
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-4 lg:flex xl:gap-7" aria-label="Primary">
+          <nav className="hidden items-center gap-4 lg:flex lg:justify-self-center xl:gap-7" aria-label="Primary">
             <div ref={triggerRef} className="relative" onMouseEnter={hoverOpen} onMouseLeave={scheduleCloseMega}>
               <button
                 type="button"
                 className={cx(
-                  'flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.14em] hover:text-paper',
+                  'flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-[13px] font-semibold uppercase tracking-[0.14em] hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass',
                   productsActive || mega ? 'text-paper' : 'text-silver',
                 )}
                 aria-expanded={mega}
+                aria-haspopup="true"
                 aria-controls="products-mega"
                 onClick={() => setMega((v) => !v)}
                 onFocus={hoverOpen}
                 onKeyDown={(e) => {
-                  if (e.key !== 'ArrowDown') return;
-                  e.preventDefault();
-                  // Hover-capable devices already open the panel on focus.
-                  if (mega) panelRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
-                  else openMega(true);
+                  if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+                    e.preventDefault();
+                    // Hover-capable devices already open the panel on focus.
+                    if (mega) panelRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
+                    else openMega(true);
+                  }
                 }}
               >
                 Products
-                <span aria-hidden className={cx('text-[10px] transition-transform duration-200', mega && 'rotate-180')}>▾</span>
+                <span
+                  aria-hidden
+                  className={cx(
+                    'grid h-6 w-6 place-items-center rounded-full border border-current/30 text-[10px] leading-none transition-transform duration-200',
+                    mega && 'rotate-180',
+                  )}
+                >
+                  ▾
+                </span>
               </button>
             </div>
             {[
@@ -250,7 +324,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center justify-end gap-1 sm:gap-2 lg:justify-self-end">
             <button type="button" onClick={onSearch} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border hairline bg-white/[0.02] text-silver transition-all hover:-translate-y-0.5 hover:border-brass/50 hover:text-brass-light" aria-label="Search products">
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden><circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.8" /><line x1="12.5" y1="12.5" x2="16.5" y2="16.5" stroke="currentColor" strokeWidth="1.8" /></svg>
             </button>
@@ -261,7 +335,13 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               )}
             </button>
             <span className="hidden md:inline-flex">
-              <Link to="/quote" className="btn-primary min-h-[44px] !px-5 !py-2.5">Request a quote</Link>
+              <button
+                type="button"
+                onClick={() => setQuoteModalOpen(true)}
+                className="btn-primary min-h-[44px] !px-5 !py-2.5"
+              >
+                Request a quote
+              </button>
             </span>
             <button
               type="button"
@@ -290,8 +370,8 @@ export function Header({ onSearch }: { onSearch: () => void }) {
             onMouseEnter={hoverOpen}
             onMouseLeave={scheduleCloseMega}
           >
-            <nav id="products-mega" className="card-premium max-h-[calc(100svh-110px)] overflow-auto overscroll-contain bg-ink-900/95 p-5 backdrop-blur-xl" aria-label="Product categories and products">
-              <div className="flex flex-wrap items-end justify-between gap-3 border-b hairline pb-4">
+            <nav id="products-mega" className="card-premium mega-scroll mega-menu-enter max-h-[calc(100svh-110px)] overflow-auto overscroll-contain bg-ink-900/95 p-5 backdrop-blur-xl" aria-label="Product categories and products">
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b hairline pb-3">
                 <div>
                   <p className="eyebrow">Catalogue · {products.length} products</p>
                   <p className="mt-1 font-display text-lg font-semibold">Find your fastener</p>
@@ -299,50 +379,61 @@ export function Header({ onSearch }: { onSearch: () => void }) {
                 <p className="text-[12px] text-muted">Browse by category.</p>
               </div>
 
-              {menuGroups.map((group) => {
-                const groupCats = menuCategories.filter((c) => c.group === group);
-                if (groupCats.length === 0) return null;
-                return (
-                  <section key={group} className="mt-5" aria-label={group}>
-                    <p className="eyebrow mb-3">{group}</p>
-                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                      {groupCats.map((c) => (
-                        <Link
-                          key={c.id}
-                          to={`/products?category=${encodeURIComponent(c.id)}`}
-                          onClick={closeMega}
-                          className="group/cat flex items-center justify-between gap-2 rounded-xl border hairline bg-white/[0.02] px-4 py-3 transition-colors hover:border-brass/40 hover:bg-white/[0.04]"
-                        >
-                          <span className="font-display text-[13px] font-semibold text-paper transition-colors group-hover/cat:text-brass-light">
-                            {c.name}
-                          </span>
-                          <span className="text-[11px] text-muted-dim">{c.products.length}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  </section>
-                );
-              })}
+              <div className={cx('mt-4 grid', restGroups.length > 0 ? 'grid-cols-[1.15fr_1fr]' : 'grid-cols-1')}>
+                <div className={restGroups.length > 0 ? 'pr-6' : undefined}>
+                  {leadGroup && (
+                    <section aria-label={leadGroup.group}>
+                      <p className="eyebrow mb-3">{leadGroup.group}</p>
+                      <div className="grid grid-cols-2 gap-3">
+                        {leadGroup.cats.map(categoryTile)}
+                        {leadGroup.cats.length % 2 === 1 && (
+                          <Link
+                            to="/products"
+                            onClick={closeMega}
+                            className="group/cat flex min-w-0 items-center justify-between gap-2 rounded-xl border border-brass/35 bg-brass/[0.08] px-4 py-3 transition-colors hover:border-brass/60 hover:bg-brass/[0.14]"
+                          >
+                            <span className="truncate font-display text-[13px] font-semibold text-brass-light">
+                              All {leadGroup.group} <span aria-hidden className="inline-block transition-transform group-hover/cat:translate-x-0.5">→</span>
+                            </span>
+                            <span className="shrink-0 text-[11px] tabular-nums text-brass">{leadTotal}</span>
+                          </Link>
+                        )}
+                      </div>
+                    </section>
+                  )}
 
-              {featured && (
-                <section className="mt-5 rounded-xl border border-brass/25 bg-gradient-to-r from-brass/[0.08] to-transparent p-3" aria-label="Featured product">
-                  <p className="eyebrow mb-2">Featured product</p>
-                  <div className="flex items-center gap-3">
-                    <MenuThumb product={featured} size={52} />
-                    <div className="min-w-0 flex-1">
-                      <Link to={`/products/${featured.slug}`} onClick={closeMega} className="font-display text-[14px] font-semibold hover:text-brass-light">
-                        {featured.name}
-                      </Link>
-                      <p className="truncate text-[12px] text-muted">{featured.shortDescription}</p>
-                    </div>
-                    <Link to={`/products/${featured.slug}`} onClick={closeMega} className="btn-ghost !px-3 !py-2 !text-[12px]">View</Link>
+                  {featured && (
+                    <section className="mt-5 rounded-xl border border-brass/25 bg-gradient-to-r from-brass/[0.08] to-transparent p-3" aria-label="Featured product">
+                      <p className="eyebrow mb-2">Featured product</p>
+                      <div className="flex items-center gap-3">
+                        <MenuThumb product={featured} size={52} />
+                        <div className="min-w-0 flex-1">
+                          <Link to={`/products/${featured.slug}`} onClick={closeMega} className="font-display text-[14px] font-semibold hover:text-brass-light">
+                            {featured.name}
+                          </Link>
+                          <p className="truncate text-[12px] text-muted">{featured.shortDescription}</p>
+                        </div>
+                        <Link to={`/products/${featured.slug}`} onClick={closeMega} className="btn-ghost !px-3 !py-2 !text-[12px]">View</Link>
+                      </div>
+                    </section>
+                  )}
+                </div>
+
+                {restGroups.length > 0 && (
+                  <div className="space-y-5 border-l hairline pl-6">
+                    {restGroups.map(({ group, cats }) => (
+                      <section key={group} aria-label={group}>
+                        <p className="eyebrow mb-3">{group}</p>
+                        <div className="grid grid-cols-1 gap-3">{cats.map(categoryTile)}</div>
+                      </section>
+                    ))}
                   </div>
-                </section>
-              )}
+                )}
+              </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-4">
-                <p className="text-[13px] text-muted">Full catalog — {products.length} WELTOQ products, sourced from the WELTORQUE reference. <span className="text-brass">INR prices · MOQ · stock.</span></p>
-                <Link to="/products" onClick={closeMega} className="btn-primary !py-2.5 !px-5">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-3">
+                <p className="min-w-0 flex-1 text-[13px] text-muted">Full catalog — {products.length} WELTOQ products. <span className="whitespace-nowrap text-brass">Standard material · selectable grade · MOQ 100.</span></p>
+                <Link to="/products" onClick={closeMega} className="btn-primary shrink-0 !py-2.5 !px-5">
                   View all products
                 </Link>
               </div>
@@ -359,7 +450,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               <p className="font-display text-sm font-bold tracking-[0.18em]">MENU</p>
               <button type="button" onClick={closeMobile} className="grid min-h-[44px] min-w-[44px] place-items-center rounded-md border hairline px-3 text-sm" autoFocus>Close</button>
             </div>
-            <nav className="mt-6 flex flex-col" aria-label="Mobile">
+            <nav className="mt-6 flex flex-col" aria-label="Mobile primary">
               {[
                 ['Home', '/'],
                 ['Products', '/products'],
@@ -404,11 +495,19 @@ export function Header({ onSearch }: { onSearch: () => void }) {
 
             <div className="mt-auto flex flex-col gap-2 pt-6">
               <button type="button" onClick={() => { closeMobile(); onSearch(); }} className="btn-ghost">Search</button>
-              <Link to="/quote" onClick={closeMobile} className="btn-primary">Request a quote</Link>
+              <button
+                type="button"
+                onClick={() => { closeMobile(); setQuoteModalOpen(true); }}
+                className="btn-primary min-h-[44px]"
+              >
+                Request a quote
+              </button>
             </div>
           </div>
         </div>
       )}
+
+      <QuoteRequestModal isOpen={quoteModalOpen} onClose={() => setQuoteModalOpen(false)} />
     </>
   );
 }

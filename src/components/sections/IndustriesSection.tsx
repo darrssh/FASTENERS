@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom';
 import { useReveal } from '../../hooks/useScrollProgress';
 
 const APPS = [
-  { name: 'Precision electronics', desc: 'M2 / M3 SHCS and hex nuts for instruments and enclosures.', link: 'm2-fasteners', grad: 'linear-gradient(135deg,#2b2417,#101214)', icon: '⌖' },
-  { name: 'Industrial machinery', desc: 'M4 / M6 / M8 SHCS and hex nuts for frames and fixtures.', link: 'm4-fasteners', grad: 'linear-gradient(135deg,#2a2f26,#14171b)', icon: '⚙' },
-  { name: 'Compact assemblies', desc: 'M2–M4 socket head cap screws where space is limited.', link: 'm3-fasteners', grad: 'linear-gradient(135deg,#1d2530,#0e1114)', icon: '◈' },
-  { name: 'Machine frames', desc: 'M6 / M8 socket head cap screws and matching hex nuts.', link: 'm8-fasteners', grad: 'linear-gradient(135deg,#262d34,#101214)', icon: '⬢' },
-  { name: 'Standard fastening', desc: 'Standard hex nuts M2–M8 matched to the catalogue screws.', link: 'm6-fasteners', grad: 'linear-gradient(135deg,#2a2118,#121518)', icon: '⬣' },
+  { name: 'Precision electronics', desc: 'M2 / M3 screws, washers and rivets for instruments and enclosures.', link: 'm2-fasteners', grad: 'linear-gradient(135deg,#2b2417,#101214)', icon: '⌖' },
+  { name: 'Industrial machinery', desc: 'M4 / M6 / M8 screws and lock/anchor nuts for frames and fixtures.', link: 'm4-fasteners', grad: 'linear-gradient(135deg,#2a2f26,#14171b)', icon: '⚙' },
+  { name: 'Linkage assemblies', desc: 'Spherical bearings and articulated-head EBLM / EBRM joints.', link: 'special-joints', grad: 'linear-gradient(135deg,#1d2530,#0e1114)', icon: '◈' },
+  { name: 'Quick-access panels', desc: 'Quarter-turn bolts, receptacles and retainers for service covers.', link: 'quarter-turn-fasteners', grad: 'linear-gradient(135deg,#262d34,#101214)', icon: '⬢' },
+  { name: 'Vibration-prone joints', desc: 'Nyloc, left-hand-thread and floating/fixed anchor nuts M3–M8.', link: 'm6-fasteners', grad: 'linear-gradient(135deg,#2a2118,#121518)', icon: '⬣' },
   { name: 'Low-profile joints', desc: 'Ultraflat head fasteners M4 × 10–25 mm for tight clearances.', link: 'ultralow-sockets', grad: 'linear-gradient(135deg,#2b2f26,#131412)', icon: '⬔' },
 ];
 
@@ -17,9 +17,9 @@ export function IndustriesSection() {
       <p className="eyebrow" data-reveal>Applications · 05</p>
       <h2 className="display-section mt-3 max-w-3xl text-balance" data-reveal>Pick the joint. <span className="serif-accent brass-text">We'll show the fastener.</span></h2>
       <p className="mt-4 max-w-2xl text-[15px] text-muted" data-reveal>
-        Six everyday assembly situations, each mapped to the exact M2–M8 family that fits it. Every card
-        opens priced, stocked listings with MOQ tiers. Confirm material, grade and finish on your quote —
-        never specify safety-critical joints from marketing copy.
+        Six everyday assembly situations, each mapped to the exact fastener family that fits it. Every card
+        opens priced listings with MOQ 100 and a selectable grade. Standard material is fixed — never specify
+        safety-critical joints from marketing copy.
       </p>
       <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {APPS.map((a, i) => (
