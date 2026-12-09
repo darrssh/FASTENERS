@@ -14,6 +14,7 @@ import { ErrorBoundary } from '../components/ui/ErrorBoundary';
 import { setMeta } from '../lib/utils';
 import { useEffect } from 'react';
 import { ShowcaseSection } from '../components/sections/ShowcaseSection';
+import { BusinessEnquirySection } from '../components/sections/BusinessEnquirySection';
 
 export function HomePage({ reducedMotion, isMobile }: { reducedMotion: boolean; isMobile: boolean }) {
   useEffect(() => {
@@ -40,6 +41,7 @@ export function HomePage({ reducedMotion, isMobile }: { reducedMotion: boolean; 
       <Testimonials />
       <FAQ />
       <FinalCTA isMobile={isMobile} />
+      <BusinessEnquirySection />
     </main>
   );
 }

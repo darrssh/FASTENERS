@@ -18,7 +18,7 @@ export function WhyChooseUs() {
 
   return (
     <section ref={ref} className="shell relative py-24 md:py-32" aria-label="Why choose us">
-      <p className="eyebrow" data-reveal>Why buy from WELTOQ · 06</p>
+      <p className="eyebrow" data-reveal>Why buy from WELTOQ</p>
       <h2 className="display-section mt-3 max-w-3xl text-balance" data-reveal>Everything you need to <span className="serif-accent brass-text">place the order.</span></h2>
       <p className="mt-4 max-w-2xl text-[15px] text-muted" data-reveal>
         No hidden pricing, no invented credentials. Just a focused fastener range, the data to specify it,

@@ -15,7 +15,7 @@ export function CategoriesSection() {
 
   return (
     <section ref={ref} className="shell relative py-24 md:py-32" aria-label="Product categories">
-      <p className="eyebrow" data-reveal>Catalogue families · 02</p>
+      <p className="eyebrow" data-reveal>Catalogue families</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
         <h2 className="display-section max-w-2xl text-balance" data-reveal>
           {GROUPS.length} families. <span className="serif-accent brass-text">{products.length} ways to connect.</span>

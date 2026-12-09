@@ -3,7 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { HeroBolt } from '../hero/HeroBolt';
 import { StudioLighting } from '../hero/HeroLighting';
-import { NutBoltLoader } from '../ui/NutBoltLoader';
+import { LogoLoader } from '../ui/LogoLoader';
 import { useInView } from '../../hooks/useInView';
 
 type Props = {
@@ -38,7 +38,7 @@ export function ProductViewer({ finishId = 'stainless', reducedMotion = false, i
         </Suspense>
       </Canvas>
       ) : (
-        <NutBoltLoader variant="viewer" label="Preparing 3D preview" />
+        <LogoLoader variant="viewer" label="Preparing 3D preview" />
       )}
       <p className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-brass/30 bg-black/60 px-3 py-1 text-[11px] tracking-[0.18em] text-brass-light backdrop-blur">
         DRAG TO ROTATE · LIVE PBR

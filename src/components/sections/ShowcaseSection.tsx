@@ -56,7 +56,7 @@ export function ShowcaseSection() {
     <section ref={ref} className="relative overflow-hidden border-t hairline bg-ink-900/40" aria-label="Interactive product showcase">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass/50 to-transparent" aria-hidden />
       <div className="shell py-24 md:py-32">
-        <p className="eyebrow" data-reveal>Showcase · one from every family · 03</p>
+        <p className="eyebrow" data-reveal>Showcase · one from every family</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <h2 className="display-section max-w-2xl text-balance" data-reveal>Four fasteners. <span className="serif-accent brass-text">The whole system.</span></h2>
           <Link to="/products" className="btn-ghost" data-reveal>Open catalog →</Link>

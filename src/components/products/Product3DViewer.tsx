@@ -6,7 +6,7 @@ import type { Product } from '../../data/products';
 import { buildProductFastener, disposeProductFastener, productDimensions, productFeatureSide, productFitScale } from '../../lib/productGeometry';
 import { steelMaterial } from '../../lib/materials';
 import { StudioLighting } from '../hero/HeroLighting';
-import { NutBoltLoader } from '../ui/NutBoltLoader';
+import { LogoLoader } from '../ui/LogoLoader';
 import { useInView } from '../../hooks/useInView';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { RENDER_VIEWS, type RenderView } from '../../data/productMedia';
@@ -124,7 +124,7 @@ export function Product3DViewer({ product, reducedMotion = false, isMobile = fal
             3D preview unavailable. Use the catalogue images and technical renders below.
           </div>
         ) : !near ? (
-          <NutBoltLoader variant="viewer" label="Preparing 3D preview" />
+          <LogoLoader variant="viewer" label="Preparing 3D preview" />
         ) : (
           <Canvas
             dpr={isMobile ? [1, 1.2] : [1, 1.6]}

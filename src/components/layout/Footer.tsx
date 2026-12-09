@@ -1,4 +1,5 @@
 import { QuoteRequestModal } from '../sections/QuoteRequestModal';
+import { BusinessEnquiryModal } from '../sections/BusinessEnquiryModal';
 import { Link } from 'react-router-dom';
 import { brand, contactHref } from '../../data/brand';
 import { useCatalog } from '../../hooks/useCatalog';
@@ -10,6 +11,7 @@ export function Footer() {
   const email = contactHref('email');
   const phone = contactHref('phone');
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
   return (
     <footer className="footer-enter relative overflow-hidden border-t hairline bg-ink-900" aria-label="Footer">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass/60 to-transparent" aria-hidden />
@@ -64,6 +66,13 @@ export function Footer() {
                   >
                     Request a quote
                   </button>
+                ) : l === 'Business Enquiry' ? (
+                  <button
+                    onClick={() => setIsEnquiryModalOpen(true)}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-muted transition-colors hover:text-brass-light"
+                  >
+                    Business Enquiry
+                  </button>
                 ) : (
                   <Link className="inline-flex min-h-[44px] min-w-[44px] items-center text-muted transition-colors hover:text-brass-light" to={to}>{l}</Link>
                 )}
@@ -94,6 +103,7 @@ export function Footer() {
           <p>Currency: {brand.currency} · COD-only ordering via custom backend</p>
         </div>
         <QuoteRequestModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
+        <BusinessEnquiryModal isOpen={isEnquiryModalOpen} onClose={() => setIsEnquiryModalOpen(false)} />
       </div>
     </footer>
   );

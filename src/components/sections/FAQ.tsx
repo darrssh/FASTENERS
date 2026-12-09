@@ -18,7 +18,7 @@ export function FAQ() {
     <section ref={ref} className="border-t hairline bg-ink-900" aria-label="Frequently asked questions">
       <div className="shell grid gap-10 py-24 md:grid-cols-[1fr_1.4fr] md:py-32">
         <div className="md:sticky md:top-28 md:self-start">
-          <p className="eyebrow" data-reveal>FAQ · 10</p>
+          <p className="eyebrow" data-reveal>FAQ</p>
           <h2 className="display-section mt-3 text-balance" data-reveal>Straight <span className="serif-accent brass-text">answers.</span></h2>
           <p className="mt-4 max-w-sm text-[14px] text-muted" data-reveal>Pricing, MOQ, specification and delivery — stated plainly.</p>
         </div>

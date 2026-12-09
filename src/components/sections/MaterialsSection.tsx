@@ -70,7 +70,7 @@ export function MaterialsSection({ reducedMotion = false, isMobile = false }: Pr
       </div>
       <div className="shell grid gap-10 py-24 md:grid-cols-2 md:py-32">
         <div className="min-w-0 md:sticky md:top-28 md:self-start">
-          <p className="eyebrow" data-reveal>Material system · 04</p>
+          <p className="eyebrow" data-reveal>Material system</p>
           <h2 className="display-section mt-3 text-balance" data-reveal>One standard material. <span className="serif-accent brass-text">Visible grades.</span></h2>
           <p className="mt-4 max-w-lg text-[15px] text-muted" data-reveal>
             Every one of the {products.length} listings is supplied in <strong className="text-paper">{DEFAULT_MATERIAL_NAME}</strong> —

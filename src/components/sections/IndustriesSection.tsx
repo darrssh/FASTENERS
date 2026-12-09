@@ -14,7 +14,7 @@ export function IndustriesSection() {
   const ref = useReveal<HTMLElement>(true);
   return (
     <section ref={ref} className="shell relative py-24 md:py-32" aria-label="Industry applications">
-      <p className="eyebrow" data-reveal>Applications · 05</p>
+      <p className="eyebrow" data-reveal>Applications</p>
       <h2 className="display-section mt-3 max-w-3xl text-balance" data-reveal>Pick the joint. <span className="serif-accent brass-text">We'll show the fastener.</span></h2>
       <p className="mt-4 max-w-2xl text-[15px] text-muted" data-reveal>
         Six everyday assembly situations, each mapped to the exact fastener family that fits it. Every card

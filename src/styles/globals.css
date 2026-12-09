@@ -202,6 +202,42 @@ h1, h2, h3, h4 {
   .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 18px 44px -12px rgba(201,168,106,0.65); }
   .btn-primary:hover::after { animation: btnshine 0.9s ease; }
 }
+.btn-primary:disabled,
+.btn-primary:disabled:hover {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  filter: none;
+  box-shadow: none;
+  transition: none;
+}
+
+/* Enquiry CTA carries a longer label than the other primary buttons. Tighten
+   its tracking/padding on phones so it stays on one line at 320px instead of
+   wrapping to two lines and growing to ~73px tall. */
+.btn-enquiry {
+  white-space: nowrap;
+  padding-left: 16px;
+  padding-right: 16px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+@media (max-width: 299px) {
+  .btn-enquiry {
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+  }
+}
+@media (min-width: 640px) {
+  .btn-enquiry {
+    padding-left: 26px;
+    padding-right: 26px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+}
 
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -294,53 +330,77 @@ h1, h2, h3, h4 {
   [data-hero-veil] { display: none; }
 }
 
-/* ── Nut & bolt loader ────────────────────────────────────────────────────
-   In-app twin of the cold-load overlay in index.html: same fastener, same
-   choreography (washer seats → nut screws on → torque settle), looping for
-   route transitions and 3D-viewer placeholders. */
-.nb-loader { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.nb-art { display: block; max-width: 100%; height: auto; overflow: visible; }
-.nb-rig { animation: nbCycle 2600ms ease-in-out infinite both; }
-.nb-washer, .nb-nut { transform-box: fill-box; transform-origin: center; will-change: transform; }
-.nb-washer { animation: nbWasher 2600ms cubic-bezier(.33,.02,.2,1) infinite both; }
-.nb-nut { animation: nbNut 2600ms cubic-bezier(.33,.02,.22,1) infinite both; }
-.nb-pulse { transform-box: fill-box; transform-origin: center; animation: nbPulse 2600ms ease-out infinite both; }
-.nb-label {
-  margin: 4px 0 0;
+/* ── Logo-based loader ─────────────────────────────────────────────────────
+   Single in-app loading experience: the WELTOQ lockup (W mark + wordmark) with
+   the same choreography as the cold-load overlay in index.html — the W scales
+   in, the wordmark unfurls beside it, and a brass progress shimmer holds on the
+   final frame. Used by route fallbacks, modals and 3D-viewer placeholders so
+   every loading state shares one logo-driven moment. */
+
+.logo-loader { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.logo-loader-lockup { position: relative; }
+.logo-loader-w {
+  position: absolute;
+  left: 0; top: 0;
+  width: 26.418%;
+  height: 100%;
+  opacity: 0;
+  transform-origin: center;
+  animation: logoWIn 1400ms cubic-bezier(0.22, 0.8, 0.24, 1) forwards;
+  will-change: transform, opacity;
+}
+.logo-loader-word {
+  position: absolute;
+  left: 23.433%;
+  top: 17.76%;
+  width: 76.567%;
+  height: 81.148%;
+  opacity: 0;
+  transform: translateX(-2%);
+  animation: logoWordIn 1400ms cubic-bezier(0.22, 0.75, 0.24, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes logoWIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  16%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes logoWordIn {
+  0%, 16% { opacity: 0; transform: translateX(-2%); }
+  50%, 100% { opacity: 1; transform: translateX(0); }
+}
+.logo-loader-bar {
+  position: relative;
+  width: min(260px, 58vw);
+  height: 2px;
+  border-radius: 2px;
+  margin-top: 26px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.logo-loader-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #8a6f3c, #C9A86A 45%, #F3E3B3);
+  box-shadow: 0 0 10px rgba(201, 168, 106, 0.55);
+  animation: logoBar 1400ms linear both;
+}
+@keyframes logoBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.logo-loader-label {
+  margin: 18px 0 0;
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
   text-align: center;
 }
-.nb-viewer .nb-label { font-size: 10px; letter-spacing: 0.14em; color: var(--dim); }
-
-@keyframes nbCycle {
-  0% { opacity: 0; }
-  8%, 88% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes nbWasher {
-  0%, 10% { transform: translateX(340px); }
-  32% { transform: translateX(0); }
-  36% { transform: translateX(-7px); }
-  40%, 100% { transform: translateX(0); }
-}
-@keyframes nbNut {
-  0%, 32% { transform: translateX(306px) rotate(0deg); }
-  86% { transform: translateX(0) rotate(-940deg); }
-  92%, 100% { transform: translateX(0) rotate(-990deg); }
-}
-@keyframes nbPulse {
-  0%, 86% { transform: scale(.6); opacity: 0; }
-  90% { opacity: .45; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
+.logo-loader--viewer .logo-loader-label { font-size: 10px; letter-spacing: 0.14em; color: var(--dim); }
+.logo-loader--viewer .logo-loader-bar { display: none; }
+@media (max-height: 560px) { .logo-loader-bar { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nb-rig { animation: none; opacity: 1; }
-  .nb-washer, .nb-nut, .nb-pulse { animation: none; }
-  .nb-washer { transform: translateX(0); }
-  .nb-nut { transform: translateX(0) rotate(-990deg); }
-  .nb-pulse { opacity: 0; }
+  .logo-loader-w, .logo-loader-word, .logo-loader-bar i { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

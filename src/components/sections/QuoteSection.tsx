@@ -13,7 +13,7 @@ export function QuoteSection() {
       </div>
       <div className="shell grid gap-10 py-24 md:grid-cols-2 md:py-32">
         <div className="md:sticky md:top-28 md:self-start">
-          <p className="eyebrow" data-reveal>B2B · Bulk & custom · 08</p>
+          <p className="eyebrow" data-reveal>B2B · Bulk & custom</p>
           <h2 className="display-section mt-3 text-balance" data-reveal>Beyond the catalogue? <span className="serif-accent brass-text">Tell us.</span></h2>
           <p className="mt-4 max-w-lg text-[15px] text-muted" data-reveal>
             Need a different size, volume or grade? Pick a product or describe it from scratch. Quantities,

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { lockBodyScroll, unlockBodyScroll } from '../../lib/utils';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
-import { NutBoltLoader } from './NutBoltLoader';
+import { LogoLoader } from './LogoLoader';
 
 export function Modal({
   onClose,
@@ -64,7 +64,7 @@ export function Modal({
 export function Loader({ label = 'Loading' }: { label?: string }) {
   return (
     <div className="py-8">
-      <NutBoltLoader variant="inline" label={label} />
+      <LogoLoader variant="inline" label={label} />
     </div>
   );
 }

@@ -15,7 +15,7 @@ export function Testimonials() {
 
   return (
     <section ref={ref} className="shell py-24 md:py-32" aria-label="Capability proof">
-      <p className="eyebrow" data-reveal>Proof · derived from the catalogue · 09</p>
+      <p className="eyebrow" data-reveal>Proof · derived from the catalogue</p>
       <h2 className="display-section mt-3 max-w-3xl text-balance" data-reveal>Numbers you can <span className="serif-accent brass-text">check yourself.</span></h2>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-4">
         {STATS.map((s) => (

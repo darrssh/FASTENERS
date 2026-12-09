@@ -6,7 +6,7 @@ import { HeroBolt } from '../hero/HeroBolt';
 import { StudioLighting } from '../hero/HeroLighting';
 import { AimCamera } from '../hero/AimCamera';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
-import { NutBoltLoader } from '../ui/NutBoltLoader';
+import { LogoLoader } from '../ui/LogoLoader';
 import { useReveal } from '../../hooks/useScrollProgress';
 import { useInView } from '../../hooks/useInView';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
@@ -34,7 +34,7 @@ export function FinalCTA({ isMobile = false }: { isMobile?: boolean }) {
           /* Phone finale: no WebGL, no decorative product — just the last
              decision and the real order path, in the same visual language. */
           <div className="relative">
-            <p className="eyebrow" data-reveal>Ready to order · 11</p>
+            <p className="eyebrow" data-reveal>Ready to order</p>
             <h2 className="display-section mt-3 text-balance" data-reveal>
               Every great structure starts with a <span className="serif-accent brass-text">connection.</span>
             </h2>
@@ -81,7 +81,7 @@ export function FinalCTA({ isMobile = false }: { isMobile?: boolean }) {
         ) : (
           <div className="grid items-center gap-10 md:grid-cols-2">
             <div>
-              <p className="eyebrow" data-reveal>Ready to order · 11</p>
+              <p className="eyebrow" data-reveal>Ready to order</p>
               <h2 className="display-section mt-3 text-balance" data-reveal>Every great structure starts with a <span className="serif-accent brass-text">connection.</span></h2>
               <p className="mt-4 max-w-md text-[15px] text-muted" data-reveal>
                 89 priced and quote-only SKUs across M2–M8, special joints and quarter-turn fasteners. Every item is
@@ -117,7 +117,7 @@ export function FinalCTA({ isMobile = false }: { isMobile?: boolean }) {
                     </Canvas>
                   ) : (
                     <div className="flex h-full items-center justify-center">
-                      <NutBoltLoader variant="viewer" />
+                      <LogoLoader variant="viewer" />
                     </div>
                   )}
                   <p className="absolute bottom-3 left-1/2 max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-full border border-brass/30 bg-black/60 px-3 py-1 text-center text-[10px] leading-tight tracking-[0.12em] text-brass-light backdrop-blur sm:text-[11px] sm:tracking-[0.18em]">

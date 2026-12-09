@@ -16,7 +16,7 @@ export function BoltAnatomy() {
       </div>
       <div className="shell grid gap-10 py-24 md:grid-cols-[1fr_1.2fr] md:py-32">
         <div className="md:sticky md:top-28 md:self-start">
-          <p className="eyebrow" data-reveal>Anatomy · scroll story 01</p>
+          <p className="eyebrow" data-reveal>Anatomy · scroll story</p>
           <h2 className="display-section mt-3 text-balance" data-reveal>Precision in <span className="serif-accent brass-text">every component.</span></h2>
           <p className="mt-4 text-[15px] text-muted" data-reveal>
             The scroll scene above separates these live. Below is the same information as plain text —

@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { SearchOverlay } from './components/products/ProductSearch';
-import { NutBoltLoader } from './components/ui/NutBoltLoader';
+import { LogoLoader } from './components/ui/LogoLoader';
 import { HomePage } from './pages/HomePage';
 import { useReducedMotion, useIsMobile } from './hooks/useMediaQuery';
 
@@ -95,7 +95,7 @@ function RouteFallback() {
       className="shell flex min-h-[70svh] items-center justify-center pb-20 pt-32"
       aria-busy={show ? undefined : true}
     >
-      {show ? <NutBoltLoader variant="route" label="Loading catalogue" /> : null}
+      {show ? <LogoLoader variant="route" label="Loading catalogue" /> : null}
     </main>
   );
 }

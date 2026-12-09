@@ -271,7 +271,7 @@ export function ScrollScene({ finishId = 'stainless', reducedMotion = false, isM
                     exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <p className="eyebrow">{categoryName} · {String(scene + 1).padStart(2, '0')}/{sceneCountLabel}</p>
+                    <p className="eyebrow">{categoryName}</p>
                     <h2 className="journey-title display-section mt-3 break-words text-balance">{product.name}</h2>
                     <p className="mt-4 max-w-md text-[15px] leading-relaxed text-silver-light/90 [text-shadow:0_2px_18px_rgba(0,0,0,0.65)]">
                       {product.shortDescription}
